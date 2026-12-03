@@ -20,12 +20,12 @@ Thiết kế gốc: [`KIEN_TRUC.md`](../docs/KIEN_TRUC.md). Tài liệu trong re
 | `packages/config` | tsconfig dùng chung |
 | `packages/live-edit-bridge` | Sửa trực tiếp: script cầu nối chạy trong trang template (postMessage với editor) + dev proxy (`docs/architecture/live-edit.md`) |
 | `templates/example-template` | Adapter mẫu + fixture source |
-| `infra/compose` | Docker Compose dev: PostgreSQL, MinIO |
+| `infra/compose` | Docker Compose dev: PostgreSQL |
 
 ## Yêu cầu
 
 - Node.js >= 20.19 (`.nvmrc`: 20.19.5), pnpm (`packageManager` trong `package.json`).
-- Docker cho PostgreSQL / MinIO. Không cần Redis (ADR 0005).
+- Docker cho PostgreSQL. Không cần Redis (ADR 0005). Object storage là S3 thật (điền `OBJECT_STORAGE_*` trong `.env`), không có MinIO.
 - VLIVE IAM chạy được (mặc định `http://localhost:8480`) nếu muốn đăng nhập thật.
 
 ## Chạy local
@@ -33,8 +33,8 @@ Thiết kế gốc: [`KIEN_TRUC.md`](../docs/KIEN_TRUC.md). Tài liệu trong re
 ```bash
 pnpm install
 cp .env.example .env            # chỉnh IAM_CLIENT_SECRET (xem docs/architecture/auth.md)
-cp .env.test.example .env.test  # env cho test (DB/MinIO test riêng trên Docker)
-pnpm compose:up                 # postgres, minio (+ tạo bucket)
+cp .env.test.example .env.test  # env cho test (DB test riêng trên Docker, S3 ghi vào thư mục test)
+pnpm compose:up                 # postgres
 pnpm db:migrate                 # prisma migrate deploy
 pnpm dev                        # api :3000, web :7000, worker
 ```
@@ -52,7 +52,7 @@ Kiểm tra: `GET http://localhost:3000/healthz` (liveness), `GET http://localhos
 | `pnpm lint` | oxlint |
 | `pnpm typecheck` | `tsc --noEmit` mọi package |
 | `pnpm test` | unit test (vitest); `@wp/worker` và `@wp/db` tự chạy với `.env.test` (cần stack test đang bật) |
-| `pnpm test:infra:up` / `test:infra:down` | bật/tắt Postgres :55470 + MinIO :9020 cho test (tmpfs, `down` xoá dữ liệu) |
+| `pnpm test:infra:up` / `test:infra:down` | bật/tắt Postgres :55470 cho test (tmpfs, `down` xoá dữ liệu) |
 | `pnpm test:db:migrate` | chạy migration trên DB test |
 | `pnpm test:e2e` | e2e API với IAM giả (`apps/api/test/fake-iam.ts`) trên DB test |
 | `pnpm build` | build toàn bộ qua turbo |
@@ -79,8 +79,8 @@ Kiểm tra: `GET http://localhost:3000/healthz` (liveness), `GET http://localhos
 
 Không tự làm đăng nhập; không chạy source khách trong API/web; không sửa source gốc (pin commit SHA); không lưu binary hay secret trong DB/manifest/log. Danh sách đầy đủ ở KIEN_TRUC mục 0 và 19.
 
-Kiến trúc tóm tắt: web (Next.js) -> API (NestJS, BFF đăng nhập VLIVE IAM) -> PostgreSQL + object storage (MinIO/S3). Không có Redis: job nằm ở bảng `jobs` (worker nhận bằng `FOR UPDATE SKIP LOCKED`), sự kiện worker -> API -> SSE đi qua `NOTIFY`/`LISTEN` (ADR 0005). Quy mô thiết kế: dưới 10 website mỗi tháng.
+Kiến trúc tóm tắt: web (Next.js) -> API (NestJS, BFF đăng nhập VLIVE IAM) -> PostgreSQL + object storage (S3). Không có Redis: job nằm ở bảng `jobs` (worker nhận bằng `FOR UPDATE SKIP LOCKED`), sự kiện worker -> API -> SSE đi qua `NOTIFY`/`LISTEN` (ADR 0005). Quy mô thiết kế: dưới 10 website mỗi tháng.
 
 ## Object storage (asset upload)
 
-Mặc định dev dùng MinIO (`pnpm compose:up`). Dùng S3 thật (bucket dùng chung) thì đặt trong `.env` (không commit): `OBJECT_STORAGE_ENDPOINT`, `OBJECT_STORAGE_REGION`, `OBJECT_STORAGE_BUCKET`, `OBJECT_STORAGE_ACCESS_KEY`, `OBJECT_STORAGE_SECRET_KEY`, và tuỳ chọn `OBJECT_STORAGE_ROOT_FOLDER` (thư mục gốc trong bucket, vd `homepage-builder`; mọi key được thêm tiền tố này). Trình duyệt PUT trực tiếp lên S3 bằng URL ký sẵn, nên endpoint cần CORS và HTTPS khi chạy production. Đăng ký template vào DB dev: `node --env-file=.env scripts/seed-templates.mjs`.
+Dev và test đều dùng S3 thật (không còn MinIO). Đặt trong `.env` (không commit): `OBJECT_STORAGE_ENDPOINT`, `OBJECT_STORAGE_REGION`, `OBJECT_STORAGE_BUCKET`, `OBJECT_STORAGE_ACCESS_KEY`, `OBJECT_STORAGE_SECRET_KEY`, và tuỳ chọn `OBJECT_STORAGE_ROOT_FOLDER` (thư mục gốc trong bucket, vd `homepage-builder`; mọi key được thêm tiền tố này). Trình duyệt PUT trực tiếp lên S3 bằng URL ký sẵn (API chỉ ký, file không đi qua API), nên endpoint cần CORS và HTTPS khi chạy production. Test ghi vào `OBJECT_STORAGE_ROOT_FOLDER` riêng trong `.env.test` (`<root>/_test/`), dọn tay khi cần. Đăng ký template vào DB dev: `node --env-file=.env scripts/seed-templates.mjs`.

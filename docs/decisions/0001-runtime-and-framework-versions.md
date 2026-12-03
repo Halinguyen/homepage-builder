@@ -37,4 +37,4 @@ Ngoại lệ: `pnpm-workspace.yaml` có `minimumReleaseAgeExclude` cho các gói
 
 1. **Node 26 và 20.19.** KIEN_TRUC ưu tiên Node 26 LTS; repo đang dùng 20.19.5 và lý do chưa được ghi lại. Cần kiểm tra framework và native dependency (Prisma engines, sharp, msgpackr-extract) có hỗ trợ Node 26 không, rồi nâng hoặc ghi lý do giữ 20.19 tại đây.
 2. Chưa có link release notes và ngày kiểm tra registry cho từng gói; bổ sung ở lần bump tới.
-3. `quay.io/minio/minio:latest` trong compose chỉ dành cho dev; production phải ghim tag.
+3. Không còn MinIO trong compose (2026-12-03): image MinIO không còn pull công khai, nên dev/test dùng thẳng S3 thật (bucket dùng chung, thư mục gốc `OBJECT_STORAGE_ROOT_FOLDER`; test dùng thư mục `_test`). Upload là PUT trực tiếp bằng presigned URL.

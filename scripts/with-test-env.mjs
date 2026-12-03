@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Chạy một lệnh với biến môi trường từ `.env.test` (gốc monorepo), GHI ĐÈ biến cùng tên đang có.
 // Code dự án nạp `.env` không override (dotenv / loadRootDotenv), nên biến đặt ở đây thắng `.env` dev
-// -> lệnh con dùng DB/MinIO test. Ví dụ: node scripts/with-test-env.mjs pnpm --filter @wp/db migrate
+// -> lệnh con dùng DB test và thư mục S3 test. Ví dụ: node scripts/with-test-env.mjs pnpm --filter @wp/db migrate
 // Dùng cho: test:e2e, test:db:*, và script `test` của @wp/db, @wp/worker (để `pnpm test` không đụng DB dev).
 // Thiếu `.env.test`: trên CI (biến `CI` có giá trị) thì chạy với env sẵn có; trên máy dev thì dừng và hướng dẫn.
 // Cần Node >= 20.12 (util.parseEnv).
@@ -23,7 +23,7 @@ if (existsSync(file)) {
       `[with-test-env] Thiếu ${file}.`,
       'Tạo từ mẫu (giá trị test mặc định, không phải bí mật):',
       '  cp .env.test.example .env.test        (PowerShell: Copy-Item .env.test.example .env.test)',
-      'Rồi bật DB/MinIO test và chạy migration:',
+      'Rồi bật DB test và chạy migration:',
       '  pnpm test:infra:up && pnpm test:db:migrate',
     ].join('\n'),
   );

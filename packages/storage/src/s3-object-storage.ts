@@ -19,7 +19,7 @@ export function withRootFolder(rootFolder: string | undefined, key: string): str
 
 const isMissing = (e: unknown) => e instanceof S3ServiceException && (e.$metadata.httpStatusCode === 404 || e.name === 'NotFound' || e.name === 'NoSuchKey');
 
-/** S3-compatible (AWS S3, MinIO). `forcePathStyle` để chạy được với MinIO. */
+/** S3-compatible. `forcePathStyle` vì endpoint S3 nội bộ không có DNS theo bucket. */
 export class S3ObjectStorage implements ObjectStorage {
   private readonly client: S3Client;
   private readonly bucket: string;

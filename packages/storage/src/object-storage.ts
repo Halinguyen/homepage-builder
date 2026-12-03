@@ -1,4 +1,4 @@
-/** Boundary có thể đổi implementation (KIEN_TRUC 4.1): S3, MinIO, hoặc bản trong bộ nhớ khi test. */
+/** Boundary có thể đổi implementation (KIEN_TRUC 4.1): S3 hoặc bản trong bộ nhớ khi test. */
 export interface ObjectStorage {
   /** Tạo bucket nếu chưa có (idempotent). */
   ensureBucket(): Promise<void>;

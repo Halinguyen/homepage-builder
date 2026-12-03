@@ -3,7 +3,7 @@
   "version": "0.0.0",
   "private": true,
   "type": "module",
-  "description": "Boundary ObjectStorage (S3/MinIO) dùng chung cho API và worker.",
+  "description": "Boundary ObjectStorage (S3) dùng chung cho API và worker.",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "exports": {
