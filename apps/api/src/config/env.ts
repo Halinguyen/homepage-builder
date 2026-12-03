@@ -18,6 +18,8 @@ export const envSchema = z.object({
   OBJECT_STORAGE_BUCKET: z.string().min(3),
   OBJECT_STORAGE_ACCESS_KEY: z.string().min(1),
   OBJECT_STORAGE_SECRET_KEY: z.string().min(1),
+  /** Thư mục gốc trong bucket dùng chung (vd `homepage-builder`). Trống = ghi thẳng ở gốc bucket. */
+  OBJECT_STORAGE_ROOT_FOLDER: z.string().optional(),
   /** Kích thước tối đa một asset (byte). */
   ASSET_MAX_BYTES: z.coerce.number().int().min(1024).default(25 * 1024 * 1024),
   /** Hạn mức sinh ảnh AI mỗi ngày (UTC), đếm theo số ảnh yêu cầu. Mặc định tạm theo ai-image-generation.md mục 7, chờ duyệt. API không gọi provider và không cần key. */

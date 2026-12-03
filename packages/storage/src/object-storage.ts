@@ -26,4 +26,6 @@ export interface S3StorageConfig {
   bucket: string;
   accessKeyId: string;
   secretAccessKey: string;
+  /** Thư mục gốc trong bucket (vd `homepage-builder`): mọi key được thêm tiền tố này; bên ngoài vẫn dùng key không tiền tố. */
+  rootFolder?: string;
 }

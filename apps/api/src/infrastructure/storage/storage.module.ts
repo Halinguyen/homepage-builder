@@ -8,6 +8,7 @@ const storageConfig = (env: Env) => ({
   bucket: env.OBJECT_STORAGE_BUCKET,
   accessKeyId: env.OBJECT_STORAGE_ACCESS_KEY,
   secretAccessKey: env.OBJECT_STORAGE_SECRET_KEY,
+  rootFolder: env.OBJECT_STORAGE_ROOT_FOLDER,
 });
 
 @Global()

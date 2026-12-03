@@ -33,6 +33,7 @@ export const envSchema = z.object({
   OBJECT_STORAGE_BUCKET: z.string().min(3).optional(),
   OBJECT_STORAGE_ACCESS_KEY: z.string().min(1).optional(),
   OBJECT_STORAGE_SECRET_KEY: z.string().min(1).optional(),
+  OBJECT_STORAGE_ROOT_FOLDER: z.string().optional(),
   /**
    * CHỈ DEV, tạm thời tới Phase 7: thư mục chứa source template theo `adapterKey` (vd `<repo>/templates`).
    * Clone vật lý commit đã pin chưa có, nên analyze đọc source từ đây. Đường dẫn tương đối tính từ thư mục chạy worker.

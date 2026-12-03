@@ -80,3 +80,7 @@ Kiểm tra: `GET http://localhost:3000/healthz` (liveness), `GET http://localhos
 Không tự làm đăng nhập; không chạy source khách trong API/web; không sửa source gốc (pin commit SHA); không lưu binary hay secret trong DB/manifest/log. Danh sách đầy đủ ở KIEN_TRUC mục 0 và 19.
 
 Kiến trúc tóm tắt: web (Next.js) -> API (NestJS, BFF đăng nhập VLIVE IAM) -> PostgreSQL + object storage (MinIO/S3). Không có Redis: job nằm ở bảng `jobs` (worker nhận bằng `FOR UPDATE SKIP LOCKED`), sự kiện worker -> API -> SSE đi qua `NOTIFY`/`LISTEN` (ADR 0005). Quy mô thiết kế: dưới 10 website mỗi tháng.
+
+## Object storage (asset upload)
+
+Mặc định dev dùng MinIO (`pnpm compose:up`). Dùng S3 thật (bucket dùng chung) thì đặt trong `.env` (không commit): `OBJECT_STORAGE_ENDPOINT`, `OBJECT_STORAGE_REGION`, `OBJECT_STORAGE_BUCKET`, `OBJECT_STORAGE_ACCESS_KEY`, `OBJECT_STORAGE_SECRET_KEY`, và tuỳ chọn `OBJECT_STORAGE_ROOT_FOLDER` (thư mục gốc trong bucket, vd `homepage-builder`; mọi key được thêm tiền tố này). Trình duyệt PUT trực tiếp lên S3 bằng URL ký sẵn, nên endpoint cần CORS và HTTPS khi chạy production. Đăng ký template vào DB dev: `node --env-file=.env scripts/seed-templates.mjs`.

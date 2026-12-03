@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { withRootFolder } from './s3-object-storage.js';
 import { MemoryObjectStorage } from './memory-object-storage.js';
 
 describe('MemoryObjectStorage', () => {
@@ -12,5 +13,14 @@ describe('MemoryObjectStorage', () => {
     expect(await s.presignGet({ key: 'a/b.png', expiresInSeconds: 60 })).toContain('a/b.png');
     await s.delete('a/b.png');
     expect(await s.head('a/b.png')).toBeNull();
+  });
+});
+
+describe('withRootFolder', () => {
+  it('thêm tiền tố, chuẩn hoá dấu / và giữ nguyên khi không có thư mục gốc', () => {
+    expect(withRootFolder('homepage-builder', 'projects/a.png')).toBe('homepage-builder/projects/a.png');
+    expect(withRootFolder('/homepage-builder/', '/x.png')).toBe('homepage-builder/x.png');
+    expect(withRootFolder('', 'x.png')).toBe('x.png');
+    expect(withRootFolder(undefined, 'x.png')).toBe('x.png');
   });
 });
