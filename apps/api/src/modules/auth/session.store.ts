@@ -1,10 +1,13 @@
 import { createHash } from 'node:crypto';
+import { Inject, Injectable } from '@nestjs/common';
+import type { Db } from '@wp/db';
+import { DB } from '../../infrastructure/database/database.module.js';
 import type { Session } from './auth.types.js';
 
 /**
  * Nơi giữ phiên của BE. Khoá = SHA-256 của giá trị cookie (không giữ giá trị thô).
- * Bản này nằm trong bộ nhớ (một replica). Chạy nhiều replica thì thay bằng store dùng chung (vd. bảng Postgres)
- * (xem KIEN_TRUC.md mục 24): chỉ cần hiện thực lại lớp này.
+ * Chạy thật dùng `PgSessionStore` (bảng `auth_sessions`, ADR 0005): API khởi động lại hay nhiều replica không mất phiên.
+ * `MemorySessionStore` chỉ cho unit test.
  */
 export abstract class SessionStore {
   abstract create(id: string, session: Session): Promise<void>;
@@ -54,5 +57,41 @@ export class MemorySessionStore extends SessionStore {
   private prune(): void {
     const now = Date.now();
     for (const [k, s] of this.byHash) if (s.expiresAt <= now) this.byHash.delete(k);
+  }
+}
+
+/** Phiên trong Postgres (bảng `auth_sessions`). Phiên hết hạn bị xoá khi đọc tới và được dọn hàng loạt mỗi lần tạo phiên mới. */
+@Injectable()
+export class PgSessionStore extends SessionStore {
+  constructor(@Inject(DB) private readonly db: Db) {
+    super();
+  }
+
+  async create(id: string, s: Session): Promise<void> {
+    // Đăng nhập không thường xuyên: dọn phiên hết hạn ở đây là đủ, không cần job định kỳ (index theo expires_at).
+    await this.db.authSession.deleteMany({ where: { expiresAt: { lte: new Date() } } });
+    await this.db.authSession.create({
+      data: { idHash: hashId(id), sub: s.sub, email: s.email, name: s.name, sid: s.sid, idToken: s.idToken, expiresAt: new Date(s.expiresAt) },
+    });
+  }
+
+  async get(id: string): Promise<Session | undefined> {
+    const idHash = hashId(id);
+    const row = await this.db.authSession.findUnique({ where: { idHash } });
+    if (!row) return undefined;
+    if (row.expiresAt.getTime() <= Date.now()) {
+      await this.db.authSession.deleteMany({ where: { idHash } });
+      return undefined;
+    }
+    return { sub: row.sub, email: row.email, name: row.name, sid: row.sid, idToken: row.idToken, expiresAt: row.expiresAt.getTime() };
+  }
+
+  async delete(id: string): Promise<void> {
+    await this.db.authSession.deleteMany({ where: { idHash: hashId(id) } });
+  }
+
+  async deleteBySid(sid: string): Promise<number> {
+    const r = await this.db.authSession.deleteMany({ where: { sid } });
+    return r.count;
   }
 }

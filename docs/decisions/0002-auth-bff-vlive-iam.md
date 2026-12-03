@@ -10,11 +10,11 @@
 - Phiên là cookie HttpOnly + bản ghi phía server; token IAM không tới trình duyệt.
 - Quyền luôn hỏi IAM (`/v1/authz/check`), không đọc từ JWT; cache tối đa 30 giây.
 - IAM lỗi → 503 (fail-closed), không gộp vào 403.
-- `SessionStore` là abstract; bản hiện tại nằm trong bộ nhớ (một instance).
+- `SessionStore` là abstract; bản chạy thật là `PgSessionStore` (bảng `auth_sessions`, khoá SHA-256 của cookie, từ 2026-12-03). `MemorySessionStore` chỉ cho unit test.
 
 ## Hệ quả
 
-- Chạy nhiều replica API cần hiện thực `SessionStore` trên Redis trước.
+- Phiên nằm trong Postgres nên API khởi động lại hay chạy nhiều replica không mất phiên (không dùng Redis, ADR 0005).
 - FE và API phải cùng site (cookie `SameSite=Lax`).
 - Thu hồi quyền có hiệu lực trong khoảng 35 giây.
 - Mọi vai trò trong catalog phải tự chứa `app:access`.

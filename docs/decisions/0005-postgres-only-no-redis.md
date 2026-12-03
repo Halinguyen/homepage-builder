@@ -31,7 +31,7 @@ Bỏ hẳn Redis (BullMQ, ioredis). PostgreSQL là service có trạng thái duy
 
 ### Phiên đăng nhập
 
-Giữ nguyên: `SessionStore` trong bộ nhớ, một instance API. Khi cần nhiều instance API thì thêm bảng `sessions` trong Postgres, không dùng Redis.
+Phiên: ban đầu `SessionStore` trong bộ nhớ; từ 2026-12-03 chuyển sang bảng `auth_sessions` trong Postgres (`PgSessionStore`), không dùng Redis.
 
 ### Health, env
 

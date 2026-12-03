@@ -19,7 +19,7 @@
 | 24.10 | `src/auth/`, `docs/AUTH.md` | `apps/api/src/modules/auth/`, `docs/architecture/auth.md` |
 | 5 | Jest/Vitest | Vitest |
 | 4 | `packages/sdk`, `infra/docker`, `infra/proxy` | Chưa tạo (chưa có use case) |
-| 0, 2.5, 3, 4.1, 5, 6.1, 10.2, 11, 17, 18, 20–23, 24.4, 24.9 | BullMQ + Redis cho job, Redis cho phiên, bảng `jobs` có `queue_job_id` | Không có Redis. Job ở bảng `jobs` (`FOR UPDATE SKIP LOCKED`), sự kiện qua `NOTIFY`/`LISTEN`, phiên trong bộ nhớ, sau này bảng `sessions` (ADR 0005) |
+| 0, 2.5, 3, 4.1, 5, 6.1, 10.2, 11, 17, 18, 20–23, 24.4, 24.9 | BullMQ + Redis cho job, Redis cho phiên, bảng `jobs` có `queue_job_id` | Không có Redis. Job ở bảng `jobs` (`FOR UPDATE SKIP LOCKED`), sự kiện qua `NOTIFY`/`LISTEN`, phiên ở bảng `auth_sessions` (ADR 0005) |
 | 0, 19.7 | Không dùng Kubernetes ở MVP | **Đề xuất, chưa duyệt:** môi trường thật chạy preview/deploy trên Kubernetes (ADR 0006); máy dev giữ driver `noop`/`docker` |
 
 Đề xuất: coi code là đúng và cập nhật các mục trên của KIEN_TRUC.md cho khớp (riêng hai dòng ADR 0006 chỉ cập nhật sau khi ADR được chấp nhận).

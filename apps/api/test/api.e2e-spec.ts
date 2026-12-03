@@ -13,7 +13,7 @@ import { HUB_CLIENT, type FakeHubClient } from '../src/modules/hub/hub.client.js
 
 config({ path: resolve(import.meta.dirname, '../../../.env'), quiet: true });
 
-// E2E: cần Postgres + MinIO (`pnpm test:infra:up` + `pnpm test:db:migrate`, chạy bằng `pnpm test:e2e`). IAM được giả lập.
+// E2E: cần Postgres test + S3 thật (`pnpm test:infra:up` + `pnpm test:db:migrate`, chạy bằng `pnpm test:e2e`). IAM được giả lập.
 // Không chạy worker: job nằm QUEUED trong bảng `jobs` (hàng đợi Postgres); test tự mô phỏng kết quả của worker.
 const READY = Boolean(process.env.DATABASE_URL && process.env.OBJECT_STORAGE_ENDPOINT);
 const WEB = 'http://web.test';
@@ -129,6 +129,24 @@ describe.skipIf(!READY)('API e2e', () => {
       const r = await authed('get', '/api/v1/projects').expect(503);
       expect(r.body.error.code).toBe('UNAVAILABLE');
       iam.state.down = false;
+    });
+
+    it('phiên lưu trong Postgres dạng băm, còn dùng được sau khi API khởi động lại', async () => {
+      const raw = decodeURIComponent(cookie.slice('cs_session='.length));
+      const { hashId } = await import('../src/modules/auth/session.store.js');
+      expect(await db.authSession.count({ where: { idHash: hashId(raw) } })).toBe(1);
+      expect(await db.authSession.count({ where: { idHash: raw } })).toBe(0);
+
+      // App mới cùng DB = API vừa khởi động lại: phiên cũ vẫn hợp lệ.
+      const { AppModule } = await import('../src/app.module.js');
+      const mod2 = await Test.createTestingModule({ imports: [AppModule] }).compile();
+      const app2 = mod2.createNestApplication();
+      await app2.init();
+      try {
+        await request(app2.getHttpServer()).get('/auth/profile').set('Cookie', cookie).expect(200);
+      } finally {
+        await app2.close();
+      }
     });
   });
 
@@ -284,7 +302,7 @@ describe.skipIf(!READY)('API e2e', () => {
         await authed('post', `/api/v1/projects/${projectId}/assets/upload-session`).send(session({ assetKey: 'home.hero', mimeType: 'image/gif' })).expect(400); // slot hero không nhận gif
       });
 
-      it('upload thật lên MinIO bằng presigned URL -> complete -> READY -> manifest tham chiếu được', async () => {
+      it('upload thật lên S3 bằng presigned URL -> complete -> READY -> manifest tham chiếu được', async () => {
         const s = await authed('post', `/api/v1/projects/${projectId}/assets/upload-session`).send(session({ filename: '../../etc/passwd.png' })).expect(201);
         expect(s.body.objectKey).toMatch(new RegExp(`^projects/${projectId}/assets/[0-9a-f-]{36}\\.png$`)); // key do server sinh, không chứa tên file
         expect(s.body.objectKey).not.toContain('passwd');

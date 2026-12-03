@@ -241,3 +241,23 @@ model AuditLog {
   @@index([actorId, createdAt(sort: Desc)])
   @@map("audit_logs")
 }
+
+/// Phiên đăng nhập phía BE (BFF, ADR 0002/0005). Khoá là SHA-256 của cookie `cs_session`, không lưu giá trị cookie thô.
+/// Lưu ở Postgres để API khởi động lại (dev watch, deploy) hoặc chạy nhiều replica không làm mất phiên.
+model AuthSession {
+  idHash    String   @id @map("id_hash")
+  /// `sub` của VLIVE IAM.
+  sub       String
+  email     String
+  name      String
+  /// `sid` phiên SSO ở IAM: kiểm tra còn sống và back-channel logout.
+  sid       String
+  /// Chỉ dùng làm `id_token_hint` khi đăng xuất khỏi IAM. Không trả ra ngoài, không ghi log.
+  idToken   String   @map("id_token")
+  expiresAt DateTime @map("expires_at") @db.Timestamptz(3)
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  @@index([sid])
+  @@index([expiresAt])
+  @@map("auth_sessions")
+}

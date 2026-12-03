@@ -4,14 +4,14 @@ import { AuthController } from './auth.controller.js';
 import { AuthGuard } from './auth.guard.js';
 import { AuthService } from './auth.service.js';
 import { IamClient } from './iam.client.js';
-import { MemorySessionStore, SessionStore } from './session.store.js';
+import { PgSessionStore, SessionStore } from './session.store.js';
 
 @Module({
   controllers: [AuthController],
   providers: [
     IamClient,
     AuthService,
-    { provide: SessionStore, useClass: MemorySessionStore },
+    { provide: SessionStore, useClass: PgSessionStore },
     { provide: APP_GUARD, useClass: AuthGuard },
   ],
   exports: [AuthService, IamClient],
