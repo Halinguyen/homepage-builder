@@ -1,0 +1,320 @@
+@import "tailwindcss";
+@import "../styles/cms-content.css";
+@import "../styles/scale-layout.css";
+@import "../styles/gallery-slider.css";
+
+/* =============================================================================
+   GLOBAL STYLES — Tam Quốc Quần Anh
+   -----------------------------------------------------------------------------
+   HỆ ĐƠN VỊ THIẾT KẾ (site scale; chuẩn chung: STANDARD.md mục 6):
+
+   Site này viết mọi kích thước bằng PX THẬT trên khung thiết kế cố định, rồi cả
+   trang được phóng/thu bằng JavaScript (transform: scale) cho vừa màn hình:
+     - màn hình <= 768px   -> khung 768px  (bố cục mobile)
+     - 769px .. 1920px     -> khung 1920px (bố cục desktop)
+     - > 1920px            -> khung 2560px
+   Xem src/components/layout/ScaleLayout.tsx, src/styles/scale-layout.css và
+   DESIGN trong src/config/site.config.ts.
+
+   `--spacing: 1px` nên số trong class = px trên file thiết kế:
+     w-276      -> rộng 276px trên khung thiết kế
+     pc:top-90  -> cách trên 90px ở bản desktop (>= 769px)
+     fs-22      -> cỡ chữ 22px
+
+   Thành phần nằm NGOÀI khung co giãn (header, menu nổi, popup video) dùng px
+   thật của màn hình.
+
+   Variant: mb (<= 768px) · pc (>= 769px)
+            nav-full (>= 1024px: thanh menu ngang desktop, menu nổi phóng to lần 1)
+            modal-wide (>= 1920px: popup video bỏ lề)
+            wide (>= 1921px: khung lớn)
+   ============================================================================= */
+
+/* ----------------------------------- Token ----------------------------------- */
+@theme {
+  /* 1 đơn vị = 1px (px thiết kế khi nằm trong ScaleLayout). */
+  --spacing: 1px;
+
+  /* Font chữ (khai báo @font-face bên dưới). */
+  --font-sans: "UTM";
+  --font-fz-evil-empire: "FzEVIL";
+  --font-fz-game-br: "FzGameBr";
+
+  /* Tỉ lệ dòng 2/1.5 (như text-2xl của Tailwind), giữ dạng calc để không bị làm tròn. */
+  --leading-post-list: calc(2 / 1.5);
+
+  --color-red: #df1f1c;
+  --color-scroll-track: transparent;
+  --color-scroll-thumb: #c3c3c3;
+
+  /* Hiệu ứng (khai báo @keyframes cùng tên ở cuối file). */
+  --animate-title-bob: title-bob 1s ease infinite; /* tiêu đề section nhấp nhô */
+  --animate-pulse-glow: pulse-glow 1s infinite alternate; /* nút phóng to + sáng lên */
+  --animate-wobble-glow:
+    wobble 2.2s infinite alternate cubic-bezier(0.36, 0.07, 0.19, 0.97),
+    glow 2s infinite alternate; /* nút lắc lư + phát sáng */
+  --animate-float-scale: float-scale 2s ease-in-out infinite alternate; /* nút phe đang chọn */
+}
+
+/* --------------------------------- Variant ---------------------------------- */
+/* Khung mobile (<= 768px) và desktop (>= 769px): trùng mốc đổi khung thiết kế. */
+@custom-variant mb (@media (max-width: 768px));
+@custom-variant pc (@media (min-width: 769px));
+/* Mốc 1024px: header đổi từ thanh mobile sang thanh menu desktop; menu nổi phóng to lần 1. */
+@custom-variant nav-full (@media (min-width: 1024px));
+/* Mốc 1920px: popup video bỏ lề hai bên. */
+@custom-variant modal-wide (@media (min-width: 1920px));
+/* Khung lớn (>= 1921px). */
+@custom-variant wide (@media (min-width: 1921px));
+
+/* --------------------------------- Utility ---------------------------------- */
+/* Cỡ chữ theo px thiết kế: fs-22 = 22px. */
+@utility fs-* {
+  font-size: --spacing(--value(number));
+}
+
+/* Nút mở menu mobile: 3 gạch, trạng thái `.active` biến thành dấu X. */
+@utility btn-mobile-menu {
+  width: 25px;
+  height: 20px;
+  display: block;
+  position: relative;
+  & span {
+    display: block;
+    height: 3px;
+    background: white;
+    border-radius: 5px;
+    position: absolute;
+    left: 0;
+    right: 0;
+    transition: 0.1s ease-in-out;
+  }
+  & span:first-of-type {
+    top: 0;
+  }
+  & span:nth-of-type(2) {
+    top: 50%;
+    transform: translateY(-50%);
+  }
+  & span:last-of-type {
+    bottom: 0;
+  }
+  &.active span:first-of-type {
+    top: 50%;
+    transform: translateY(-50%) rotate(45deg);
+  }
+  &.active span:nth-of-type(2) {
+    left: 50%;
+    right: 50%;
+    opacity: 0;
+  }
+  &.active span:last-of-type {
+    top: 50%;
+    transform: translateY(-50%) rotate(-45deg);
+  }
+}
+
+/* Khung menu thả xuống ở mobile (ảnh khung làm nền). */
+@utility mobile-menu-frame {
+  background-image: url("/assets/images/layout/mobile-menu/frame-menu--mb.png");
+  background-size: cover;
+  background-repeat: no-repeat;
+  padding: 40px 0;
+}
+
+/* Chấm phân trang slider "Hình Ảnh Đặc Sắc" (GallerySection). */
+@utility gallery-dot {
+  display: block;
+  width: 12px;
+  height: 12px;
+  background-repeat: no-repeat;
+  background-size: contain;
+  background-position: center;
+  background-image: url("/assets/images/home/gallery/icon-dot.png");
+}
+@utility gallery-dot-active {
+  display: block;
+  width: 12px;
+  height: 12px;
+  background-repeat: no-repeat;
+  background-size: contain;
+  background-position: center;
+  background-image: url("/assets/images/home/gallery/icon-dot-active.png");
+  transform: scale(1.6);
+}
+
+/* Chấm phân trang slider banner của section Tin Tức, chỉ hiện ở mobile. */
+@utility banner-dot {
+  display: block;
+  width: 28px;
+  height: 28px;
+  background-repeat: no-repeat;
+  background-size: contain;
+  background-position: center;
+  background-image: url("/assets/images/home/news/icon-dot.png");
+}
+@utility banner-dot-active {
+  display: block;
+  width: 28px;
+  height: 28px;
+  background-repeat: no-repeat;
+  background-size: contain;
+  background-position: center;
+  background-image: url("/assets/images/home/news/icon-dot-active.png");
+}
+
+/* Thanh cuộn bảng xếp hạng (desktop). */
+@utility scrollbar-ranking {
+  &::-webkit-scrollbar-track {
+    -webkit-box-shadow: inset 0 0 6px #d3c8ab;
+    border-radius: 120px;
+    background-color: #d3c8ab;
+  }
+  &::-webkit-scrollbar {
+    width: 8px;
+    background-color: #d3c8ab;
+    border-radius: 120px;
+  }
+  &::-webkit-scrollbar-thumb {
+    border-radius: 16px;
+    -webkit-box-shadow: inset 0 0 6px #c48b61;
+    background-color: #c48b61;
+  }
+}
+
+/* Thanh cuộn nội dung bài viết ở trang chi tiết tin. */
+@utility scrollbar-content {
+  &::-webkit-scrollbar-track {
+    -webkit-box-shadow: inset 0 0 6px #ccc;
+    border-radius: 120px;
+    background-color: #ccc;
+  }
+  &::-webkit-scrollbar {
+    width: 5px;
+    background-color: #ccc;
+    border-radius: 120px;
+  }
+  &::-webkit-scrollbar-thumb {
+    border-radius: 16px;
+    -webkit-box-shadow: inset 0 0 6px #606060;
+    background-color: #606060;
+  }
+}
+
+/* --------------------------------- Font chữ --------------------------------- */
+/* Thứ tự src và nhãn format của font UTM giữ nguyên như bản gốc. */
+@font-face {
+  font-family: "UTM";
+  src:
+    url("/assets/fonts/libertinus-sans-regular.woff") format("woff2"),
+    url("/assets/fonts/libertinus-sans-regular.woff2") format("woff");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "FzEVIL";
+  src:
+    url("/assets/fonts/fz-evil-empire.woff2") format("woff2"),
+    url("/assets/fonts/fz-evil-empire.woff") format("woff");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "FzGameBr";
+  src:
+    url("/assets/fonts/fz-game-br.woff2") format("woff2"),
+    url("/assets/fonts/fz-game-br.woff") format("woff");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ------------------------------- Base (layer) ------------------------------- */
+@layer base {
+  /* Trang không cuộn trên body: vùng cuộn là #scaleWrapper. */
+  body {
+    min-height: 100vh;
+    scroll-behavior: smooth;
+    overflow: hidden;
+    font-family: var(--font-sans);
+  }
+
+  button {
+    cursor: pointer;
+  }
+  button:disabled {
+    cursor: not-allowed;
+    background: none;
+  }
+
+  /* Mọi <picture> là block, ảnh bên trong giữ tỉ lệ. */
+  picture {
+    display: block;
+  }
+  picture img {
+    display: block;
+    object-fit: contain;
+  }
+}
+
+/* -------------------------------- Keyframes --------------------------------- */
+@keyframes title-bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+@keyframes pulse-glow {
+  0% {
+    transform: scale(1);
+    filter: brightness(1);
+  }
+  100% {
+    transform: scale(1.1);
+    filter: brightness(1.3);
+  }
+}
+@keyframes wobble {
+  0% {
+    transform: skew(0) skewY(0) scale(1);
+  }
+  20% {
+    transform: skew(-6deg) skewY(2deg) scale(1.03);
+  }
+  40% {
+    transform: skew(5deg) skewY(-2deg) scale(1.01);
+  }
+  60% {
+    transform: skew(-4deg) skewY(3deg) scale(1.04);
+  }
+  80% {
+    transform: skew(3deg) skewY(-2deg) scale(1.02);
+  }
+  100% {
+    transform: skew(0) skewY(0) scale(1);
+  }
+}
+@keyframes glow {
+  0% {
+    filter: drop-shadow(0 0 8px #fff);
+  }
+  100% {
+    filter: drop-shadow(0 0 24px #ffe066);
+  }
+}
+@keyframes float-scale {
+  0% {
+    transform: translateY(0) scale(1);
+  }
+  50% {
+    transform: translateY(-3%) scale(1.03);
+  }
+  100% {
+    transform: translateY(0) scale(1);
+  }
+}

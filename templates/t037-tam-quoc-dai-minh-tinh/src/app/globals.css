@@ -1,0 +1,253 @@
+@import "tailwindcss";
+@import "../styles/cms-content.css";
+@import "../styles/scale-layout.css";
+@import "../styles/features-slider.css";
+
+/* =============================================================================
+   GLOBAL STYLES — Tam Quốc Đại Minh Tinh
+   -----------------------------------------------------------------------------
+   HỆ ĐƠN VỊ THIẾT KẾ (site scale; chuẩn chung: STANDARD.md mục 6):
+
+   Bản gốc KHÔNG dùng vw cho nội dung trang. Toàn bộ nội dung được dựng bằng px
+   trên một khung có chiều rộng cố định rồi phóng/thu cả khung bằng
+   `transform: scale()` theo chiều rộng màn hình (xem components/layout/ScaleLayout.tsx
+   và styles/scale-layout.css):
+
+     Màn hình            Khung dựng (#transformWrapper)   Tỉ lệ scale
+     <= 768px            768px                            vw / 768
+     769px .. 1920px     1920px                           vw / 1912
+     > 1920px            2560px                           vw / 2560
+
+   `--spacing: 1px` nên bên trong ScaleLayout số trong class = px trên file thiết kế:
+     w-880       -> rộng 880px trên khung thiết kế
+     pc:top-80   -> cách trên 80px ở bản desktop (>= 769px)
+     fs-22       -> cỡ chữ 22px (kèm leading-28 khi cần giữ chiều cao dòng)
+
+   Thành phần nằm NGOÀI ScaleLayout (header mobile, menu trượt, side menu) không
+   được scale: bản gốc dùng vw hoặc px thật cho chúng, giữ nguyên như vậy.
+
+   Variant: mb (<= 768px) · pc (>= 769px) · wide (>= 1921px)
+            hero-full / news-wide (>= 1024px, bố cục desktop rộng của hero và trang tin)
+   ============================================================================= */
+
+/* ----------------------------------- Token ----------------------------------- */
+@theme {
+  /* 1 đơn vị = 1px (px thiết kế khi nằm trong ScaleLayout). */
+  --spacing: 1px;
+
+  /* Font chữ của site (xem khối @font-face bên dưới: file font CHƯA được nạp, có chủ đích). */
+  --font-sans: "SFU Sydney";
+
+  /* Màu thương hiệu và màu dùng lặp lại. */
+  --color-primary: #e34714;
+  --color-link-hover: #ff7311;
+  --color-maroon: #7e1a0c;
+  --color-crimson: #d11a1a;
+  --color-muted: #818181;
+  --color-scroll-track: transparent;
+  --color-scroll-thumb: #c3c3c3;
+
+  /* Hiệu ứng (khai báo @keyframes cùng tên ở cuối file). */
+  --animate-shine: shine linear 2.5s infinite 1s;
+  --animate-scale-pulse: scale-pulse 2s ease-in-out infinite;
+  --animate-floating: floating 2s ease-in-out infinite;
+}
+
+/* --------------------------------- Variant ---------------------------------- */
+/* Khung mobile (<= 768px) và desktop (>= 769px): trùng mốc đổi khung thiết kế. */
+@custom-variant mb (@media (max-width: 768px));
+@custom-variant pc (@media (min-width: 769px));
+/* Khung lớn (>= 1921px). */
+@custom-variant wide (@media (min-width: 1921px));
+/* Mốc 1024px của hero: từ đây hiện video desktop, logo và thanh tải game. */
+@custom-variant hero-full (@media (min-width: 1024px));
+/* Mốc 1024px của trang tin: bảng nội dung hẹp lại, tab chuyên mục chừa lề phải. */
+@custom-variant news-wide (@media (min-width: 1024px));
+/* Mốc 1024px của bảng xếp hạng (bản live): chữ tiêu đề và các dòng của bảng desktop tăng lên 24px. */
+@custom-variant ranking-wide (@media (min-width: 1024px));
+
+/* --------------------------------- Utility ---------------------------------- */
+/* Cỡ chữ theo px thiết kế: fs-22 = 22px. */
+@utility fs-* {
+  font-size: --spacing(--value(number));
+}
+
+/* Side menu không nằm trong ScaleLayout nên tự thu nhỏ theo từng mốc màn hình. */
+@utility side-menu-scale {
+  transform-origin: center right;
+  transform: scale(0.65);
+  @media screen and (min-width: 1024px) {
+    transform: scale(0.4);
+  }
+  @media screen and (min-width: 1280px) {
+    transform: scale(0.5);
+  }
+  @media screen and (min-width: 1600px) {
+    transform: scale(0.67);
+  }
+}
+
+/* Nút mở menu mobile: 3 gạch, trạng thái `.active` biến thành dấu X. */
+@utility btn-mobile-menu {
+  position: relative;
+  display: block;
+  width: 5.859vw;
+  height: 4.036vw;
+  & span {
+    position: absolute;
+    left: 0;
+    right: 0;
+    display: block;
+    height: 0.391vw;
+    background: linear-gradient(180deg, #ffffff 0%, #eacc7a 100%);
+    border-radius: 5px;
+    transition: 0.1s ease-in-out;
+  }
+  & span:first-of-type {
+    top: 0;
+  }
+  & span:nth-of-type(2) {
+    top: 50%;
+    transform: translateY(-50%);
+  }
+  & span:last-of-type {
+    bottom: 0;
+  }
+  &.active span:first-of-type {
+    top: 50%;
+    transform: translateY(-50%) rotate(45deg);
+  }
+  &.active span:nth-of-type(2) {
+    left: 50%;
+    right: 50%;
+    opacity: 0;
+  }
+  &.active span:last-of-type {
+    top: 50%;
+    transform: translateY(-50%) rotate(-45deg);
+  }
+}
+
+/* Vệt sáng lướt qua logo: đặt lên một bản sao của ảnh, phủ đúng vị trí ảnh gốc. */
+@utility shine-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 2;
+  overflow: hidden;
+  filter: brightness(2);
+  -webkit-mask-size: 300% 200%;
+  mask-size: 300% 200%;
+  -webkit-mask-image: -webkit-linear-gradient(
+    45deg,
+    rgba(255, 255, 255, 0) 40%,
+    #fff 50%,
+    rgba(255, 255, 255, 0) 60%
+  );
+  mask-image: -webkit-linear-gradient(
+    45deg,
+    rgba(255, 255, 255, 0) 40%,
+    #fff 50%,
+    rgba(255, 255, 255, 0) 60%
+  );
+}
+
+/* Thanh cuộn đỏ cho vùng nội dung: bảng xếp hạng, nội dung bài viết. */
+@utility scrollbar-content {
+  scrollbar-width: thin;
+  scrollbar-color: #d11a1a rgba(209, 26, 26, 0.18);
+  &::-webkit-scrollbar {
+    width: 10px;
+  }
+  &::-webkit-scrollbar-track {
+    background: rgba(209, 26, 26, 0.12);
+    border-radius: 999px;
+    border: 1px solid rgba(209, 26, 26, 0.35);
+  }
+  &::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, #e34714 0%, #d11a1a 100%);
+    border-radius: 999px;
+    border: 2px solid rgba(255, 255, 255, 0.5);
+  }
+  &::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(180deg, #f05b2a 0%, #d11a1a 100%);
+  }
+}
+
+/* --------------------------------- Font chữ --------------------------------- */
+/*
+  FONT "SFU Sydney" — CHƯA ĐƯỢC NẠP, có chủ đích.
+  Bản gốc khai báo `font-family: "SFU Sydney"` cho body nhưng quên import file
+  `src/fonts/stylesheet.css`, nên bản live đang hiển thị bằng font mặc định của
+  trình duyệt. Template giữ đúng hiện trạng đó để khớp 1:1 với bản live.
+  Muốn dùng font thiết kế: bỏ comment khối @font-face dưới đây (file font đã có
+  sẵn trong public/assets/fonts).
+
+@font-face {
+  font-family: "SFU Sydney";
+  src:
+    url("/assets/fonts/sfu-sydney.woff2") format("woff2"),
+    url("/assets/fonts/sfu-sydney.woff") format("woff");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+*/
+
+/* ------------------------------- Base (layer) ------------------------------- */
+@layer base {
+  /* Trang không cuộn trên body: vùng cuộn là #scaleWrapper (cao đúng 1 màn hình). */
+  body {
+    min-height: 100vh;
+    overflow: hidden;
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  picture {
+    display: block;
+  }
+  picture img {
+    display: block;
+    object-fit: contain;
+  }
+}
+
+/* -------------------------------- Keyframes --------------------------------- */
+/* Vệt sáng lướt qua logo (class: shine-overlay animate-shine). */
+@keyframes shine {
+  from {
+    -webkit-mask-position: 150% 0px;
+    mask-position: 150% 0px;
+  }
+  100% {
+    -webkit-mask-position: 0% 0px;
+    mask-position: 0% 0px;
+  }
+}
+
+/* Ảnh tiêu đề section phập phồng. */
+@keyframes scale-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.1);
+  }
+}
+
+/* Ảnh nhân vật lơ lửng. */
+@keyframes floating {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}

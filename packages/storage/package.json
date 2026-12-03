@@ -1,0 +1,25 @@
+{
+  "name": "@wp/storage",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Boundary ObjectStorage (S3/MinIO) dùng chung cho API và worker.",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "dev": "tsc -p tsconfig.json --watch --preserveWatchOutput",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@aws-sdk/client-s3": "3.1182.0",
+    "@aws-sdk/s3-request-presigner": "3.1182.0"
+  }
+}

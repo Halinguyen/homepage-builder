@@ -1,0 +1,36 @@
+{
+  "name": "website-platform",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@12.25.1",
+  "engines": {
+    "node": ">=20.19"
+  },
+  "scripts": {
+    "dev": "turbo run dev",
+    "build": "turbo run build",
+    "lint": "oxlint apps packages templates",
+    "typecheck": "turbo run typecheck",
+    "test": "turbo run test",
+    "format": "prettier --write \"**/*.{ts,tsx,json,md,yml}\" --ignore-path .gitignore",
+    "compose:up": "docker compose -f infra/compose/compose.yaml --env-file .env up -d --wait postgres minio && docker compose -f infra/compose/compose.yaml --env-file .env run --rm minio-init",
+    "compose:down": "docker compose -f infra/compose/compose.yaml --env-file .env down",
+    "test:infra:up": "docker compose -f infra/compose/compose.test.yaml --env-file .env.test up -d --wait postgres minio && docker compose -f infra/compose/compose.test.yaml --env-file .env.test run --rm minio-init",
+    "test:infra:down": "docker compose -f infra/compose/compose.test.yaml --env-file .env.test down -v",
+    "test:db:migrate": "node scripts/with-test-env.mjs pnpm --filter @wp/db migrate",
+    "test:db:status": "node scripts/with-test-env.mjs pnpm --filter @wp/db migrate:status",
+    "test:e2e": "node scripts/with-test-env.mjs pnpm --filter @wp/api test:e2e",
+    "db:generate": "pnpm --filter @wp/api db:generate",
+    "db:migrate": "pnpm --filter @wp/api db:migrate",
+    "iam:sync": "pnpm --filter @wp/api iam:sync"
+  },
+  "devDependencies": {
+    "@types/node": "20.19.43",
+    "oxlint": "1.95.0",
+    "prettier": "3.10.1",
+    "turbo": "2.11.13",
+    "typescript": "6.0.3",
+    "vitest": "4.1.12"
+  }
+}

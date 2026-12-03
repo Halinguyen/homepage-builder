@@ -1,0 +1,44 @@
+# Hạ tầng CHỈ cho test (e2e/integration): Postgres + MinIO riêng, tách hẳn khỏi dev (project `wp`).
+# Dữ liệu nằm trên tmpfs: `down` hoặc restart là mất sạch -> mỗi lần chạy là DB trắng.
+# Dùng: pnpm test:infra:up && pnpm test:db:migrate ; dọn: pnpm test:infra:down
+# Không có Redis (ADR 0005).
+name: wp-test
+
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: ${TEST_POSTGRES_USER:-wp_test}
+      POSTGRES_PASSWORD: ${TEST_POSTGRES_PASSWORD:-wp_test_only}
+      POSTGRES_DB: ${TEST_POSTGRES_DB:-wp_test}
+    ports: ["127.0.0.1:${TEST_POSTGRES_PORT:-55470}:5432"]
+    tmpfs:
+      - /var/lib/postgresql/data
+    # Test không cần độ bền: tắt fsync để nhanh hơn.
+    command: ["postgres", "-c", "fsync=off", "-c", "synchronous_commit=off", "-c", "full_page_writes=off"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${TEST_POSTGRES_USER:-wp_test} -d ${TEST_POSTGRES_DB:-wp_test}"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  minio:
+    image: quay.io/minio/minio:latest
+    command: ["server", "/data", "--console-address", ":9001"]
+    environment:
+      MINIO_ROOT_USER: ${TEST_OBJECT_STORAGE_ACCESS_KEY:-wpminiotest}
+      MINIO_ROOT_PASSWORD: ${TEST_OBJECT_STORAGE_SECRET_KEY:-wpminio_test_only}
+    ports:
+      - "127.0.0.1:${TEST_MINIO_PORT:-9020}:9000"
+      - "127.0.0.1:${TEST_MINIO_CONSOLE_PORT:-9021}:9001"
+    tmpfs:
+      - /data
+
+  # Tạo bucket một lần rồi thoát.
+  minio-init:
+    image: quay.io/minio/mc:latest
+    depends_on: [minio]
+    environment:
+      MC_HOST_local: http://${TEST_OBJECT_STORAGE_ACCESS_KEY:-wpminiotest}:${TEST_OBJECT_STORAGE_SECRET_KEY:-wpminio_test_only}@minio:9000
+    entrypoint: ["/bin/sh", "-c", "until mc mb --ignore-existing local/${TEST_OBJECT_STORAGE_BUCKET:-wp-assets-test}; do sleep 1; done"]
+    restart: "no"

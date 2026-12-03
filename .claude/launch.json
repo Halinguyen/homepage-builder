@@ -1,0 +1,125 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "t030-template",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "--prefix",
+        "templates/t030-giang-ho-ky-ngo",
+        "run",
+        "dev",
+        "--",
+        "-p",
+        "4030"
+      ],
+      "port": 4030
+    },
+    {
+      "name": "web-dev-7010",
+      "runtimeExecutable": "pnpm",
+      "runtimeArgs": [
+        "--filter",
+        "@wp/web",
+        "exec",
+        "next",
+        "dev",
+        "-p",
+        "7010"
+      ],
+      "port": 7010
+    },
+    {
+      "name": "t030-live-proxy",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "packages/live-edit-bridge/dist/dev-proxy.js",
+        "--target",
+        "http://localhost:4030",
+        "--port",
+        "4130",
+        "--parent",
+        "http://localhost:7010"
+      ],
+      "port": 4130
+    },
+    {
+      "name": "poc-server",
+      "runtimeExecutable": "pnpm",
+      "runtimeArgs": [
+        "--filter",
+        "@wp/poc-server",
+        "dev"
+      ],
+      "port": 3100
+    },
+    {
+      "name": "poc-web",
+      "runtimeExecutable": "pnpm",
+      "runtimeArgs": [
+        "--filter",
+        "@wp/web",
+        "exec",
+        "next",
+        "dev",
+        "-p",
+        "7010"
+      ],
+      "env": {
+        "NEXT_PUBLIC_API_URL": "http://localhost:3100",
+        "NEXT_PUBLIC_LIVE_EDIT_URLS": "t030-giang-ho-ky-ngo=http://localhost:4130"
+      },
+      "port": 7010
+    },
+    {
+      "name": "app-api",
+      "runtimeExecutable": "pnpm",
+      "runtimeArgs": ["--filter", "@wp/api", "dev"],
+      "port": 3000
+    },
+    {
+      "name": "app-web",
+      "runtimeExecutable": "pnpm",
+      "runtimeArgs": ["--filter", "@wp/web", "exec", "next", "dev", "-p", "7000"],
+      "env": {
+        "NEXT_PUBLIC_API_URL": "http://localhost:3000",
+        "NEXT_PUBLIC_LIVE_EDIT_URLS": "t030-giang-ho-ky-ngo=http://localhost:4130,t029-phuong-hoang-tru-tien=http://localhost:4129"
+      },
+      "port": 7000
+    },
+    {
+      "name": "t029-template",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["--prefix", "templates/t029-phuong-hoang-tru-tien", "run", "dev", "--", "-p", "4029"],
+      "port": 4029
+    },
+    {
+      "name": "t029-live-proxy-app",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "packages/live-edit-bridge/dist/dev-proxy.js",
+        "--target",
+        "http://localhost:4029",
+        "--port",
+        "4129",
+        "--parent",
+        "http://localhost:7000"
+      ],
+      "port": 4129
+    },
+    {
+      "name": "t030-live-proxy-app",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "packages/live-edit-bridge/dist/dev-proxy.js",
+        "--target",
+        "http://localhost:4030",
+        "--port",
+        "4130",
+        "--parent",
+        "http://localhost:7000"
+      ],
+      "port": 4130
+    }
+  ]
+}

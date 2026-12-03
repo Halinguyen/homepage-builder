@@ -1,0 +1,33 @@
+{
+  "resource_types": [
+    { "name": "project", "display_name": "Project", "kind": "container", "parent_types": ["app"], "inherits": true, "owner_role": null },
+    { "name": "repository", "display_name": "Repository", "kind": "container", "parent_types": ["app"], "inherits": true, "owner_role": null }
+  ],
+  "actions": [
+    { "key": "repository:view", "display_name": "Xem repository và template", "description": "" },
+    { "key": "repository:manage", "display_name": "Thêm repository và template", "description": "" },
+    { "key": "project:view", "display_name": "Xem project, manifest, deployment", "description": "" },
+    { "key": "project:create", "display_name": "Tạo project", "description": "" },
+    { "key": "project:update", "display_name": "Clone, sửa manifest, upload asset", "description": "" },
+    { "key": "project:preview", "display_name": "Chạy preview", "description": "" },
+    { "key": "project:deploy", "display_name": "Deploy và rollback", "description": "" },
+    { "key": "project:generate", "display_name": "Sinh ảnh bằng AI", "description": "Gọi provider sinh ảnh trả phí cho slot (có hạn mức ngày)" }
+  ],
+  "roles": [
+    {
+      "key": "viewer", "name": "Người xem", "description": "Vào ứng dụng, xem project và repository",
+      "permissions": ["app:access", "repository:view", "project:view"],
+      "all_permissions": false, "manage_collaborators": false, "applies_to": ["app"], "rank": 10
+    },
+    {
+      "key": "editor", "name": "Biên tập viên", "description": "Tạo và chỉnh sửa project, chạy preview",
+      "permissions": ["app:access", "repository:view", "project:view", "project:create", "project:update", "project:preview", "project:generate"],
+      "all_permissions": false, "manage_collaborators": false, "applies_to": ["app"], "rank": 20
+    },
+    {
+      "key": "admin", "name": "Quản trị nền tảng", "description": "Toàn bộ quyền của nền tảng, gồm deploy và quản lý repository",
+      "permissions": ["app:access", "repository:view", "repository:manage", "project:view", "project:create", "project:update", "project:preview", "project:deploy", "project:generate"],
+      "all_permissions": false, "manage_collaborators": true, "applies_to": ["app"], "rank": 30
+    }
+  ]
+}

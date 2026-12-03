@@ -1,0 +1,14 @@
+{
+  "$schema": "https://turborepo.dev/schema.json",
+  "tasks": {
+    "build": { "dependsOn": ["^build"], "outputs": ["dist/**", ".next/**", "!.next/cache/**"] },
+    "typecheck": { "dependsOn": ["^build"] },
+    "test": { "dependsOn": ["^build"] },
+    "lint": {},
+    "dev": { "dependsOn": ["^build"], "cache": false, "persistent": true },
+    "@wp/db#build": { "dependsOn": ["^build"], "outputs": ["dist/**", "src/generated/**"] },
+    "@wp/db#typecheck": { "dependsOn": ["build"] },
+    "@wp/db#test": { "dependsOn": ["build"], "inputs": ["$TURBO_DEFAULT$", "$TURBO_ROOT$/.env.test", "$TURBO_ROOT$/scripts/with-test-env.mjs"] },
+    "@wp/worker#test": { "dependsOn": ["^build"], "inputs": ["$TURBO_DEFAULT$", "$TURBO_ROOT$/.env.test", "$TURBO_ROOT$/scripts/with-test-env.mjs"] }
+  }
+}

@@ -1,0 +1,12 @@
+/* =============================================================================
+   CMS CONTENT — style cho HTML bài viết do CMS sinh ra
+   (xem src/components/sections/news/NewsDetailSection.tsx, vùng `post-content`).
+
+   Bản gốc của site này KHÔNG nạp CKEditor content styles: HTML bài viết hiển thị
+   theo Tailwind preflight và các class Tailwind đặt trên khung chứa. Template giữ
+   đúng hiện trạng đó nên file này chưa có luật nào.
+
+   Muốn bài viết hiển thị theo style CKEditor: chép `ck5style.css` của source gốc
+   vào đây, thêm class `ck-content` cho thẻ chứa nội dung bài viết, rồi chụp lại
+   trang chi tiết tin để kiểm tra giao diện.
+   ============================================================================= */

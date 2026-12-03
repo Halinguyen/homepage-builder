@@ -1,0 +1,212 @@
+/* =============================================================================
+   SCALE LAYOUT — khung co giãn và cuộn của site (port từ globals.scss bản gốc).
+   -----------------------------------------------------------------------------
+   Cấu trúc DOM (xem src/components/layout/ScaleLayout.tsx):
+
+     <main id="scaleWrapper">          khung cuộn, cao đúng 100vh
+       <div id="transformWrapper">     "sân khấu" rộng cố định theo bản thiết kế,
+                                        được scale bằng JS cho vừa màn hình
+         <div id="container-page">      các section của trang (+ footer trang chủ)
+         <section id="site-footer">     footer của trang con / mobile
+
+   Chiều rộng sân khấu: 768px (màn hình <= 768), 1920px (769 - 1920), 2560px (> 1920).
+   Mọi kích thước bên trong sân khấu viết bằng px của bản thiết kế tương ứng.
+   Phần nằm NGOÀI sân khấu (thanh menu trên cùng, menu nổi bên phải, popup)
+   dùng px thật của màn hình, không bị scale.
+   ============================================================================= */
+
+body {
+  color: #fff;
+  min-height: 100vh;
+  scroll-behavior: smooth;
+  /* Trang không cuộn trên body: #scaleWrapper mới là vùng cuộn. */
+  overflow: hidden;
+}
+
+picture {
+  display: block;
+}
+
+/* ---------------------------- Sân khấu được scale --------------------------- */
+
+#transformWrapper {
+  position: absolute;
+  width: 768px;
+  height: auto;
+  overflow: hidden;
+  transform-origin: top left;
+}
+
+@media screen and (min-width: 769px) {
+  #transformWrapper {
+    width: 1920px;
+  }
+}
+
+@media screen and (min-width: 1921px) {
+  #transformWrapper {
+    width: 2560px;
+  }
+}
+
+/* Điện thoại hẹp: chừa chỗ cho thanh công cụ của trình duyệt. */
+@media (max-width: 576px) {
+  #transformWrapper {
+    padding-bottom: 400px;
+  }
+}
+
+/* ------------------------------- Khung cuộn -------------------------------- */
+
+#scaleWrapper {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  margin: 0 auto;
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+}
+
+@media screen and (min-width: 769px) {
+  #scaleWrapper {
+    padding-bottom: 100px;
+  }
+}
+
+/* Thanh cuộn mảnh, dùng chung cho khung cuộn và vùng cuộn theo trang. */
+#scaleWrapper::-webkit-scrollbar,
+.container-page::-webkit-scrollbar {
+  width: 2px;
+  height: 2px;
+  background-color: transparent;
+}
+
+@media screen and (min-width: 992px) {
+  #scaleWrapper::-webkit-scrollbar,
+  .container-page::-webkit-scrollbar {
+    width: 3px;
+    height: 3px;
+  }
+}
+
+#scaleWrapper::-webkit-scrollbar-track,
+.container-page::-webkit-scrollbar-track {
+  background-color: transparent;
+}
+
+#scaleWrapper::-webkit-scrollbar-thumb,
+.container-page::-webkit-scrollbar-thumb {
+  background-color: #c3c3c3;
+  border-radius: 16px;
+}
+
+#scaleWrapper::-webkit-scrollbar-button,
+.container-page::-webkit-scrollbar-button {
+  display: none;
+}
+
+/* Khoá cuộn khi popup video đang mở. */
+#scaleWrapper.no-scroll {
+  overflow: hidden;
+}
+
+/* Khoảng đệm trên theo trang + thiết bị (class do ScaleLayout gắn bằng JS). */
+#scaleWrapper.padding-ranking {
+  padding-top: 105px;
+}
+#scaleWrapper.padding-news {
+  padding-top: 104px;
+}
+#scaleWrapper.padding-news-ios {
+  padding-top: 85px;
+}
+#scaleWrapper.padding-news-detail {
+  padding-top: 40px;
+}
+#scaleWrapper.padding-news-detail-mobile {
+  padding-top: 140px;
+}
+
+@media screen and (min-width: 769px) {
+  #scaleWrapper.margin-home-mobile {
+    margin-top: 18px !important;
+  }
+}
+
+/* ------------------- Cuộn theo từng section (chỉ desktop) ------------------- */
+
+/* Class `container-page` chỉ được giữ ở trang chủ trên máy tính (xem ScaleLayout). */
+@media screen and (min-width: 769px) {
+  .container-page {
+    height: auto;
+    max-height: max-content;
+    overflow-y: scroll;
+    scroll-snap-type: y mandatory;
+    scroll-behavior: smooth !important;
+  }
+
+  .container-page section {
+    scroll-snap-align: start;
+  }
+
+  #home-footer {
+    height: 600px !important;
+  }
+}
+
+@media screen and (min-width: 1240px) {
+  .container-page {
+    max-height: 1080px;
+  }
+
+  #home-footer {
+    height: auto !important;
+  }
+}
+
+/* ---------------------------------- Footer --------------------------------- */
+
+#site-footer {
+  padding-bottom: 30px;
+}
+
+@media screen and (min-width: 769px) {
+  #site-footer {
+    height: 450px;
+  }
+}
+
+/* Mobile không phải iOS: chừa chỗ cho thanh điều hướng của trình duyệt. */
+#site-footer.bottom {
+  padding-bottom: 200px;
+}
+
+/* Link "chính sách" bên trong widget footer của Vplay. */
+.policy {
+  display: block;
+  width: 180px;
+  height: 34px;
+  margin: 8px auto 0;
+  border-radius: 100px;
+  background-color: rgba(15, 17, 26, 0.6);
+  color: white;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 34px !important;
+  text-align: center;
+  text-decoration: underline;
+}
+
+/* ------------------------------ Nội dung phụ ------------------------------- */
+
+/* Nhãn in đậm nghiêng trong mô tả nhân vật ("Vũ khí:", "Mô tả:"). */
+.character-description span {
+  font-weight: bold;
+  font-style: italic;
+}
+
+/* Nền trang chi tiết tin. */
+#section-news-detail {
+  background-image: url("/assets/images/news/bg-news-detail.png");
+  background-size: contain;
+}

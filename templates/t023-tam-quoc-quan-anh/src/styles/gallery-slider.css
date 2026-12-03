@@ -1,0 +1,13 @@
+/* =============================================================================
+   GALLERY SLIDER — ghi đè style Swiper của block `gallery-slider` (GallerySection).
+   Đặt ngoài `@layer` để thắng `opacity-*` đặt trên SwiperSlide.
+   ============================================================================= */
+
+/* Slider coverflow: ẩn slide ngoài tầm nhìn, làm tối 2 slide bên cạnh. */
+.gallery-swiper .swiper-slide:not(.swiper-slide-visible) {
+  opacity: 0 !important;
+}
+.gallery-swiper .swiper-slide-prev img,
+.gallery-swiper .swiper-slide-next img {
+  filter: brightness(40%);
+}

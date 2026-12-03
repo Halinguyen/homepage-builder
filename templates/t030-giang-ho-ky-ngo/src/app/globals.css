@@ -1,0 +1,196 @@
+@import "tailwindcss";
+@import "../styles/cms-content.css";
+
+/* =============================================================================
+   GLOBAL STYLES — Giang Hồ Kỳ Ngộ
+   -----------------------------------------------------------------------------
+   HỆ ĐƠN VỊ THIẾT KẾ (quan trọng nhất của template):
+
+   Bản gốc viết mọi kích thước bằng `vw` quy đổi từ file thiết kế:
+     - Desktop: thiết kế rộng 1920px  ->  1px thiết kế = 100vw / 1920
+     - Mobile : thiết kế rộng 1024px  ->  1px thiết kế = 100vw / 1024
+       (áp dụng khi màn hình <= 1024px)
+
+   Ở đây 1 đơn vị spacing của Tailwind = đúng 1px thiết kế, nên class đọc thẳng
+   ra số đo trong file thiết kế:
+     w-330        -> rộng 330px trên bản thiết kế desktop
+     mb:w-418     -> rộng 418px trên bản thiết kế mobile
+     fs-22        -> cỡ chữ 22px thiết kế
+     --spacing(8) -> dùng trong giá trị tuỳ biến, ví dụ rounded-[--spacing(8)]
+   Toàn trang tự co giãn theo chiều rộng màn hình, giống hệt bản gốc.
+
+   Giá trị cố định không co giãn thì ghi rõ đơn vị: border-[2px], max-h-[650px].
+   ============================================================================= */
+
+@theme {
+  /* 1 đơn vị = 1px trên thiết kế desktop 1920 (mobile ghi đè ở @layer base). */
+  --spacing: calc(100vw / 1920);
+
+  /* Font chữ. Roboto nạp bằng next/font trong src/app/layout.tsx. */
+  --font-sans: var(--font-roboto), "LeagueGothic-Regular", sans-serif;
+  --font-league: "LeagueGothic-Regular", sans-serif;
+  --font-league-only: "LeagueGothic-Regular";
+  --font-fzhbr: "FZHBRGAME";
+
+  /* Màu dùng lặp lại nhiều nơi (màu dùng một lần ghi trực tiếp tại component). */
+  --color-page: #272727;
+  --color-body: #333333;
+  --color-crimson: #a61d24;
+  --color-link-hover: #033e65;
+  --color-tab-active: #0090ff;
+  --color-gold: #f7ca6c;
+  --color-scroll-track: #414141;
+  --color-scroll-thumb: #979797;
+
+  /* Hiệu ứng (keyframes khai báo bên dưới). */
+  --animate-fly-in: fly-in 1.5s ease-in-out forwards;
+  --animate-up-down: up-down 1s ease-in-out infinite forwards;
+  --animate-leaf-fall: leaf-fall linear infinite;
+}
+
+/* Breakpoint của bản gốc: một mốc duy nhất 1024px. */
+@custom-variant mb (@media (max-width: 1024px)); /* mobile + tablet */
+@custom-variant pc (@media (min-width: 1025px)); /* desktop */
+@custom-variant tablet (@media (min-width: 768px) and (max-width: 1024px));
+
+/* fs-{n}: cỡ chữ n px thiết kế (co giãn theo màn hình). */
+@utility fs-* {
+  font-size: --spacing(--value(number));
+}
+
+/* Thanh cuộn xám của trang tin tức (danh sách, nội dung bài, tin khác). */
+@utility scrollbar-news {
+  &::-webkit-scrollbar {
+    display: block;
+    width: --spacing(8);
+  }
+  &::-webkit-scrollbar-track {
+    background: var(--color-scroll-track);
+    border-radius: --spacing(4);
+  }
+  &::-webkit-scrollbar-thumb {
+    background: var(--color-scroll-thumb);
+    border-radius: --spacing(4);
+  }
+}
+
+/* Thanh cuộn đỏ mảnh của block tin trang chủ (bản gốc không đổi cỡ ở mobile
+   nên giữ nguyên giá trị vw gốc thay vì đơn vị thiết kế). */
+@utility scrollbar-home-news {
+  &::-webkit-scrollbar {
+    width: 0.2083333333vw;
+  }
+  &::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  &::-webkit-scrollbar-thumb {
+    background: var(--color-crimson);
+    border-radius: 0.1041666667vw;
+  }
+}
+
+@font-face {
+  font-family: "LeagueGothic-Regular";
+  src: url("/assets/fonts/league-gothic-regular.ttf");
+}
+
+@font-face {
+  font-family: "FZHBRGAME";
+  src: url("/assets/fonts/fzhbr-game.ttf");
+}
+
+@layer base {
+  /* Mobile: chuyển hệ đơn vị sang thiết kế 1024px. */
+  @media (max-width: 1024px) {
+    :root {
+      --spacing: calc(100vw / 1024);
+    }
+  }
+
+  html,
+  body {
+    width: 100%;
+    height: 100%;
+    overflow-x: hidden;
+    scroll-behavior: smooth;
+    color: var(--color-body);
+    background: var(--color-page);
+    font-family: var(--font-sans);
+    /* Bản gốc không đặt line-height (Tailwind mặc định 1.5 sẽ làm lệch layout). */
+    line-height: normal;
+  }
+
+  /* Ẩn thanh cuộn toàn trang; vùng cuộn riêng dùng scrollbar-news / scrollbar-home-news. */
+  ::-webkit-scrollbar {
+    width: 0;
+  }
+
+  /* Quy tắc toàn cục của bản gốc: mọi link là block và phóng nhẹ khi hover.
+     Link dạng chữ tắt hiệu ứng bằng `hover:transform-none hover:filter-none`. */
+  a {
+    display: block;
+    text-decoration: none;
+    transition: all 0.3s ease;
+  }
+  a:hover {
+    transform: scale(1.05);
+    filter: brightness(1.1);
+  }
+}
+
+/* ------------------------------- Keyframes -------------------------------- */
+
+/* Slogan hero bay vào. */
+@keyframes fly-in {
+  0% {
+    transform: scale(0);
+    opacity: 0;
+    filter: blur(20px);
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+    filter: blur(0);
+  }
+}
+
+/* Slogan banner trang tin nhấp nhô. */
+@keyframes up-down {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+/* Lá rơi: --tx (độ trôi ngang) và --rot (góc xoay) đặt inline cho từng lá. */
+@keyframes leaf-fall {
+  0% {
+    transform: translate3d(0, -10%, 0) rotate(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  90% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(var(--tx), 120vh, 0) rotate(var(--rot));
+    opacity: 0;
+  }
+}
+
+/* Nội dung tab hiện ra (tab tin tức, tab BXH, danh sách tin). */
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

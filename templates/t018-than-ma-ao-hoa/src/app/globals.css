@@ -1,0 +1,118 @@
+@import "tailwindcss";
+@import "../styles/cms-content.css";
+@import "../styles/scale-layout.css";
+
+/* =============================================================================
+   GLOBAL STYLES — Thần Ma Ảo Hoá
+   -----------------------------------------------------------------------------
+   HỆ ĐƠN VỊ THIẾT KẾ (site scale; chuẩn chung: STANDARD.md mục 6):
+
+   Bản gốc KHÔNG dùng vw. Nội dung được dựng bằng px cố định của bản thiết kế
+   (1920px desktop / 768px mobile / 2560px màn hình lớn) rồi thu-phóng cả khối
+   bằng `transform: scale()` — xem src/styles/scale-layout.css và
+   src/components/layout/ScaleLayout.tsx.
+
+   `--spacing: 1px` nên số trong class = px trên file thiết kế (khi phần tử nằm
+   trong sân khấu được scale) và là px thật khi nằm ngoài (thanh menu trên cùng,
+   menu nổi, popup):
+     w-685       -> rộng 685px trên khung thiết kế
+     pc:top-367  -> cách trên 367px ở bản desktop (>= 769px)
+     fs-20       -> cỡ chữ 20px (kèm leading-28 khi cần giữ chiều cao dòng)
+
+   Variant: mb (<= 768px) · pc (>= 769px) · wide (>= 1921px)
+            modal-wide (>= 1920px, popup video) — xem README, mục "Khác quy chuẩn chung".
+   ============================================================================= */
+
+/* ----------------------------------- Token ----------------------------------- */
+@theme {
+  /* 1 đơn vị = 1px (px thiết kế khi nằm trong ScaleLayout). */
+  --spacing: 1px;
+
+  /* Font chữ. Roboto nạp bằng next/font trong src/app/layout.tsx. */
+  --font-sans: var(--font-roboto), sans-serif;
+  /* Font của nút phân trang: bản gốc dùng MUI nên rơi về Helvetica/Arial. */
+  --font-pagination: "Roboto", "Helvetica", "Arial", sans-serif;
+
+  /* Bảng màu (bản gốc: theme.extend.colors). */
+  --color-primary: #ff5f59; /* đỏ nền tab, breadcrumb, hover tiêu đề tin */
+  --color-primary-active: #ec2a28; /* đỏ đậm: tab đang chọn, tiêu đề bài viết */
+  --color-gold: #fde089; /* vàng: tên kỹ năng, viền sáng icon kỹ năng */
+  --color-surface-dark: #2c2c2c; /* nền menu mobile */
+  --color-surface-post: #f4f4f4; /* nền khối tin tức */
+  --color-muted: #939393; /* viền menu mobile, chữ ngày giờ */
+  --color-line-soft: #e1e1e1; /* đường kẻ giữa các tin */
+  --color-ink: #1d1d1d; /* chữ trên nền sáng */
+}
+
+/* --------------------------------- Variant ---------------------------------- */
+/* Khung mobile (<= 768px) và desktop (>= 769px): trùng mốc đổi khung thiết kế. */
+@custom-variant mb (@media (max-width: 768px));
+@custom-variant pc (@media (min-width: 769px));
+/* Khung lớn (>= 1921px). */
+@custom-variant wide (@media (min-width: 1921px));
+/* Mốc 1920px (`xl` của bản gốc): popup video bỏ lề ngang khi màn hình rộng từ 1920px. */
+@custom-variant modal-wide (@media (min-width: 1920px));
+
+/* --------------------------------- Utility ---------------------------------- */
+/* Cỡ chữ theo px thiết kế: fs-20 = 20px. */
+@utility fs-* {
+  font-size: --spacing(--value(number));
+}
+
+/* Nút mở menu mobile: 3 gạch, trạng thái `.active` biến thành dấu X. */
+@utility btn-mobile-menu {
+  position: relative;
+  display: block;
+  width: 72px;
+  height: 25px;
+  & span {
+    position: absolute;
+    right: 0;
+    left: 0;
+    display: block;
+    height: 4px;
+    border-radius: 5px;
+    background: white;
+    transition: 0.1s ease-in-out;
+  }
+  & span:first-of-type {
+    top: 0;
+  }
+  & span:nth-of-type(2) {
+    top: 50%;
+    transform: translateY(-50%);
+  }
+  & span:last-of-type {
+    bottom: 0;
+  }
+  &.active span:first-of-type {
+    top: 50%;
+    transform: translateY(-50%) rotate(45deg);
+  }
+  &.active span:nth-of-type(2) {
+    right: 50%;
+    left: 50%;
+    opacity: 0;
+  }
+  &.active span:last-of-type {
+    top: 50%;
+    transform: translateY(-50%) rotate(-45deg);
+  }
+}
+
+/* --------------------------------- Base ------------------------------------- */
+@layer base {
+  /* Giữ mặc định của Tailwind v3 mà bản gốc dựa vào: viền xám nhạt, nút có con trỏ tay. */
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-gray-200, currentcolor);
+  }
+
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+}

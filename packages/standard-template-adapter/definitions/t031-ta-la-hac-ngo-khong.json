@@ -1,0 +1,1224 @@
+{
+  "key": "t031-ta-la-hac-ngo-khong",
+  "generatedBy": {
+    "detector": "@wp/asset-detector",
+    "detectorVersion": "0.7.1"
+  },
+  "framework": "next",
+  "buildCommand": [
+    "npm",
+    "run",
+    "build"
+  ],
+  "startCommand": [
+    "npm",
+    "run",
+    "start"
+  ],
+  "requiredEnv": [
+    "NEXT_PUBLIC_API_MODE",
+    "NEXT_PUBLIC_SDK_ENV",
+    "HUB_API_URL",
+    "GAMEHUBID",
+    "NEXT_PUBLIC_SDK_CLIENT_ID",
+    "NEXT_PUBLIC_SDK_LANGUAGE",
+    "NEXT_PUBLIC_SDK_DEBUG",
+    "NEXT_PUBLIC_GTM_ID",
+    "NEXT_PUBLIC_VPLAY_FOOTER_ENABLED",
+    "APP_URL"
+  ],
+  "themeCssFile": "src/app/globals.css",
+  "themeTokens": [
+    "page",
+    "body",
+    "crimson",
+    "primary",
+    "link-hover",
+    "gold",
+    "scroll-track",
+    "scroll-thumb"
+  ],
+  "slots": {
+    "home.news-banner.badge-age-18.mb": {
+      "file": "assets/images/common/badge-age-18--mb.webp",
+      "acceptedMime": [
+        "image/webp",
+        "image/png",
+        "image/avif"
+      ],
+      "label": "news-banner 01 - Nhãn độ tuổi 18 (MB)",
+      "description": "news-banner · badge · mb · 348x209"
+    },
+    "home.news-banner.badge-age-18": {
+      "file": "assets/images/common/badge-age-18.webp",
+      "acceptedMime": [
+        "image/webp",
+        "image/png",
+        "image/avif"
+      ],
+      "label": "news-banner 01 - Nhãn độ tuổi 18",
+      "description": "news-banner · badge · 348x209"
+    },
+    "home.characters.btn-arrow-prev": {
+      "file": "assets/images/common/btn-arrow-prev.png",
+      "acceptedMime": [
+        "image/png",
+        "image/webp",
+        "image/avif",
+        "image/svg+xml"
+      ],
+      "label": "characters 04 - Nút mũi tên trái",
+      "description": "characters · btn · 52x63"
+    },
+    "shared.icon-app.mb": {
+      "file": "assets/images/common/icon-app--mb.webp",
+      "acceptedMime": [
+        "image/webp",
+        "image/png",
+        "image/avif",
+        "image/svg+xml"
+      ],
+      "label": "shared 02 - Icon app (MB)",
+      "description": "shared · icon · mb · 1024x1024"
+    },
+    "home.announcement.icon-app": {
+      "file": "assets/images/common/icon-app.webp",
+      "acceptedMime": [
+        "image/webp",
+        "image/png",
+        "image/avif",
+        "image/svg+xml"
+      ],
+      "label": "announcement 13 - Icon app",
+      "description": "announcement · icon · 1024x1024"
+    },
+    "shared.icon-dot-active": {
+      "file": "assets/images/common/icon-dot-active.png",
+      "acceptedMime": [
+        "image/png",
+        "image/webp",
+        "image/avif",
+        "image/svg+xml"
+      ],
+      "label": "shared 04 - Icon chấm chọn",
+      "description": "shared · icon · 22x22"
+    },
+    "shared.icon-dot": {
+      "file": "assets/images/common/icon-dot.png",
+      "acceptedMime": [
+        "image/png",
+        "image/webp",
+        "image/avif",
+        "image/svg+xml"
+      ],
+      "label": "shared 03 - Icon chấm",
+      "description": "shared · icon · 22x22"
+    },
+    "home.news-banner.img-share": {
+      "file": "assets/images/common/img-share.webp",
+      "acceptedMime": [
+        "image/webp",
+        "image/png",
+        "image/avif"
+      ],
+      "label": "news-banner 02 - Ảnh chia sẻ",
+      "description": "news-banner · img · 1200x630"
+    },
+    "shared.line-news": {
+      "file": "assets/images/common/line-news.png",
+      "acceptedMime": [
+        "image/png",
+        "image/webp",
+        "image/avif"
+      ],
+      "label": "shared 05 - Đường kẻ tin tức",
+      "description": "shared · line · 1047x3"
+    },
+    "home.news-banner.logo-game": {
+      "file": "assets/images/common/logo-game.webp",
+      "acceptedMime": [
+        "image/webp",
+        "image/png",
+        "image/avif"
+      ],
+      "label": "news-banner 03 - Logo game",
+      "description": "news-banner · logo · 304x174"
+    },
+    "home.news-banner.logo-vplay": {
+      "file": "assets/images/common/logo-vplay.webp",
+      "acceptedMime": [
+        "image/webp",
+        "image/png",
+        "image/avif"
+      ],
+      "label": "news-banner 04 - Logo Vplay",
+      "description": "news-banner · logo · 189x51"
+    },
+    "home.news-banner.text-slogan": {
+      "file": "assets/images/common/text-slogan.webp",
+      "acceptedMime": [
+        "image/webp",
+        "image/png",
+        "image/avif"
+      ],
+      "label": "news-banner 05 - Chữ slogan",
+      "description": "news-banner · text · 1034x276"
+    },
+    "home.announcement.bg-announcement.mb": {
+      "file": "assets/images/home/announcement/bg-announcement--mb.webp",
+      "acceptedMime": [
+        "image/webp",
+        "image/png",
+        "image/avif"
+      ],
+      "label": "announcement 01 - Nền thông báo (MB)",
+      "description": "announcement · bg · mb · 1024x1367"
+    },
+    "home.announcement.bg-announcement": {
+      "file": "assets/images/home/announcement/bg-announcement.webp",
+      "acceptedMime": [
+        "image/webp",
+        "image/png",
+        "image/avif"
+      ],
+      "label": "announcement 01 - Nền thông báo",
+      "description": "announcement · bg · 1920x989"
+    },
+    "home.announcement.bg-download-bar": {
+      "file": "assets/images/home/announcement/bg-download-bar.png",
+      "acceptedMime": [
+        "image/png",
+        "image/webp",
+        "image/avif"
+      ],
+      "label": "announcement 02 - Nền thanh tải game",
+      "description": "announcement · bg · 1338x277"
+    },
+    "home.announcement.bg-news-panel.mb": {
+      "file": "assets/images/home/announcement/bg-news-panel--mb.webp",
+      "acceptedMime": [
+        "image/webp",
+        "image/png",
+        "image/avif"
+      ],
+      "label": "announcement 03 - Nền bảng (MB)",
+      "description": "announcement · bg · mb · 1024x617"
+    },
+    "home.announcement.bg-tab-active": {
+      "file": "assets/images/home/announcement/bg-tab-active.png",
+      "acceptedMime": [
+        "image/png",
+        "image/webp",
+        "image/avif"
+      ],
+      "label": "announcement 04 - Nền tab chọn",
+      "description": "announcement · bg · 99x43"
+    },
+    "home.announcement.btn-apk": {
+      "file": "assets/images/home/announcement/btn-apk.png",
+      "acceptedMime": [
+        "image/png",
+        "image/webp",
+        "image/avif"
+      ],
+      "label": "announcement 05 - Nút APK",
+      "description": "announcement · btn · 281x164"
+    },
+    "home.announcement.btn-appstore": {
+      "file": "assets/images/home/announcement/btn-appstore.webp",
+      "acceptedMime": [
+        "image/webp",
+        "image/png",
+        "image/avif"
+      ],
+      "label": "announcement 06 - Nút App Store",
+      "description": "announcement · btn · 327x112"
+    },
+    "home.announcement.btn-fanpage": {
+      "file": "assets/images/home/announcement/btn-fanpage.png",
+      "acceptedMime": [
+        "image/png",
+        "image/webp",
+        "image/avif"
+      ],
+      "label": "announcement 07 - Nút Fanpage",
+      "description": "announcement · btn · 301x103"
+    },
+    "home.announcement.btn-giftcode": {
+      "file": "assets/images/home/announcement/btn-giftcode.png",
+      "acceptedMime": [
+        "image/png",
+        "image/webp",
+        "image/avif"
+      ],
+      "label": "announcement 08 - Nút Giftcode",
+      "description": "announcement · btn · 301x103"
+    },
+    "home.announcement.btn-googleplay": {
+      "file": "assets/images/home/announcement/btn-googleplay.webp",
+      "acceptedMime": [
+        "image/webp",
+        "image/png",
+        "image/avif"
+      ],
+      "label": "announcement 09 - Nút Google Play",
+      "description": "announcement · btn · 327x112"
+    },
+    "home.announcement.btn-payment": {
+      "file": "assets/images/home/announcement/btn-payment.png",
+      "acceptedMime": [
+        "image/png",
+        "image/webp",
+        "image/avif"
+      ],
+      "label": "announcement 10 - Nút nạp thẻ",
+      "description": "announcement · btn · 397x182"
+    },
+    "home.announcement.btn-play-now": {
+      "file": "assets/images/home/announcement/btn-play-now.png",
+      "acceptedMime": [
+        "image/png",
+        "image/webp",
+        "image/avif"
+      ],
+      "label": "announcement 11 - Nút chơi ngay",
+      "description": "announcement · btn · 352x240"
+    },
+    "home.announcement.btn-support": {
+      "file": "assets/images/home/announcement/btn-support.png",
+      "acceptedMime": [
+        "image/png",
+        "image/webp",
+        "image/avif"
+      ],
+      "label": "announcement 12 - Nút hỗ trợ",
+      "description": "announcement · btn · 301x103"
+    },
+    "home.announcement.img-banner-01": {
+      "file": "assets/images/home/announcement/img-banner-01.png",
+      "acceptedMime": [
+        "image/png",
+        "image/webp",
+        "image/avif"
+      ],
+      "label": "announcement 14 - Ảnh banner 1",
+      "description": "announcement · img · 598x336"
+    },
+    "home.announcement.img-banner-02": {
+      "file": "assets/images/home/announcement/img-banner-02.png",
+      "acceptedMime": [
+        "image/png",
+        "image/webp",
+        "image/avif"
+      ],
+      "label": "announcement 15 - Ảnh banner 2",
+      "description": "announcement · img · 598x336"
+    },
+    "home.announcement.img-banner-03": {
+      "file": "assets/images/home/announcement/img-banner-03.png",
+      "acceptedMime": [
+        "image/png",
+        "image/webp",
+        "image/avif"
+      ],
+      "label": "announcement 16 - Ảnh banner 3",
+      "description": "announcement · img · 598x336"
+    },
+    "home.announcement.img-banner-04": {
+      "file": "assets/images/home/announcement/img-banner-04.png",
+      "acceptedMime": [
+        "image/png",
+        "image/webp",
+        "image/avif"
+      ],
+      "label": "announcement 17 - Ảnh banner 4",
+      "description": "announcement · img · 598x336"
+    },
+    "home.announcement.img-banner-05": {
+      "file": "assets/images/home/announcement/img-banner-05.png",
+      "acceptedMime": [
+        "image/png",
+        "image/webp",
+        "image/avif"
+      ],
+      "label": "announcement 18 - Ảnh banner 5",
+      "description": "announcement · img · 598x336"
+    },
+    "home.characters.bg-art-overlay.mb": {
+      "file": "assets/images/home/characters/bg-art-overlay--mb.webp",
+      "acceptedMime": [
+        "image/webp",
+        "image/png",
+        "image/avif"
+      ],
+      "label": "characters 01 - Nền lớp phủ (MB)",
+      "description": "characters · bg · mb · 854x1366"
+    },
+    "home.characters.bg-characters.mb": {
+      "file": "assets/images/home/characters/bg-characters--mb.webp",
+      "acceptedMime": [
+        "image/webp",
+        "image/png",
+        "image/avif"
+      ],
+      "label": "characters 02 - Nền nhân vật (MB)",
+      "description": "characters · bg · mb · 1024x1365"
+    },
+    "home.characters.bg-characters": {
+      "file": "assets/images/home/characters/bg-characters.webp",
+      "acceptedMime": [
+        "image/webp",
+        "image/png",
+        "image/avif"
+      ],
+      "label": "characters 02 - Nền nhân vật",
+      "description": "characters · bg · 1920x994"
+    },
+    "home.characters.bg-picker-shadow": {
+      "file": "assets/images/home/characters/bg-picker-shadow.png",
+      "acceptedMime": [
+        "image/png",
+        "image/webp",
+        "image/avif"
+      ],
+      "label": "characters 03 - Nền bóng bảng chọn",
+      "description": "characters · bg · 1920x372"
+    },
+    "home.characters.character-01.art.mb": {
+      "file": "assets/images/home/characters/character-01/art--mb.webp",
+      "acceptedMime": [
+        "image/webp",
+        "image/png",
+        "image/avif"
+      ],
+      "label": "characters 05 - NV1 Ảnh lớn (MB)",
+      "description": "characters · character-01 · art · mb · 2048x2674"
+    },
+    "home.characters.character-01.art": {
+      "file": "assets/images/home/characters/character-01/art.webp",
+      "acceptedMime": [
+        "image/webp",
+        "image/png",
+        "image/avif"
+      ],
+      "label": "characters 05 - NV1 Ảnh lớn",
+      "description": "characters · character-01 · art · 4096x2509"
+    },
+    "home.characters.character-01.info": {
+      "file": "assets/images/home/characters/character-01/info.webp",
+      "acceptedMime": [
+        "image/webp",
+        "image/png",
+        "image/avif"
+      ],
+      "label": "characters 06 - NV1 Thông tin",
+      "description": "characters · character-01 · info · 335x300"
+    },
+    "home.characters.character-01.name": {
+      "file": "assets/images/home/characters/character-01/name.webp",
+      "acceptedMime": [
+        "image/webp",
+        "image/png",
+        "image/avif"
+      ],
+      "label": "characters 07 - NV1 Tên",
+      "description": "characters · character-01 · name · 366x713"
+    },
+    "home.characters.character-01.skill.mb": {
+      "file": "assets/images/home/characters/character-01/skill--mb.webp",
+      "acceptedMime": [
+        "image/webp",
+        "image/png",
+        "image/avif"
+      ],
+      "label": "characters 08 - NV1 Kỹ năng (MB)",
+      "description": "characters · character-01 · skill · mb · 144x537"
+    },
+    "home.characters.character-01.skill": {
+      "file": "assets/images/home/characters/character-01/skill.webp",
+      "acceptedMime": [
+        "image/webp",
+        "image/png",
+        "image/avif"
+      ],
+      "label": "characters 08 - NV1 Kỹ năng",
+      "description": "characters · character-01 · skill · 247x238"
+    },
+    "home.characters.character-01.thumb": {
+      "file": "assets/images/home/characters/character-01/thumb.webp",
+      "acceptedMime": [
+        "image/webp",
+        "image/png",
+        "image/avif"
+      ],
+      "label": "characters 09 - NV1 Ảnh nhỏ",
+      "description": "characters · character-01 · thumb · 192x193"
+    },
+    "home.characters.character-02.art.mb": {
+      "file": "assets/images/home/characters/character-02/art--mb.webp",
+      "acceptedMime": [
+        "image/webp",
+        "image/png",
+        "image/avif"
+      ],
+      "label": "characters 10 - NV2 Ảnh lớn (MB)",
+      "description": "characters · character-02 · art · mb · 1024x1364"
+    },
+    "home.characters.character-02.art": {
+      "file": "assets/images/home/characters/character-02/art.webp",
+      "acceptedMime": [
+        "image/webp",
+        "image/png",
+        "image/avif"
+      ],
+      "label": "characters 10 - NV2 Ảnh lớn",
+      "description": "characters · character-02 · art · 1780x1090"
+    },
+    "home.characters.character-02.info": {
+      "file": "assets/images/home/characters/character-02/info.webp",
+      "acceptedMime": [
+        "image/webp",
+        "image/png",
+        "image/avif"
+      ],
+      "label": "characters 11 - NV2 Thông tin",
+      "description": "characters · character-02 · info · 335x300"
+    },
+    "home.characters.character-02.name": {
+      "file": "assets/images/home/characters/character-02/name.webp",
+      "acceptedMime": [
+        "image/webp",
+        "image/png",
+        "image/avif"
+      ],
+      "label": "characters 12 - NV2 Tên",
+      "description": "characters · character-02 · name · 366x713"
+    },
+    "home.characters.character-02.skill.mb": {
+      "file": "assets/images/home/characters/character-02/skill--mb.webp",
+      "acceptedMime": [
+        "image/webp",
+        "image/png",
+        "image/avif"
+      ],
+      "label": "characters 13 - NV2 Kỹ năng (MB)",
+      "description": "characters · character-02 · skill · mb · 144x537"
+    },
+    "home.characters.character-02.skill": {
+      "file": "assets/images/home/characters/character-02/skill.webp",
+      "acceptedMime": [
+        "image/webp",
+        "image/png",
+        "image/avif"
+      ],
+      "label": "characters 13 - NV2 Kỹ năng",
+      "description": "characters · character-02 · skill · 247x238"
+    },
+    "home.characters.character-02.thumb": {
+      "file": "assets/images/home/characters/character-02/thumb.webp",
+      "acceptedMime": [
+        "image/webp",
+        "image/png",
+        "image/avif"
+      ],
+      "label": "characters 14 - NV2 Ảnh nhỏ",
+      "description": "characters · character-02 · thumb · 192x193"
+    },
+    "home.characters.character-03.art.mb": {
+      "file": "assets/images/home/characters/character-03/art--mb.webp",
+      "acceptedMime": [
+        "image/webp",
+        "image/png",
+        "image/avif"
+      ],
+      "label": "characters 15 - NV3 Ảnh lớn (MB)",
+      "description": "characters · character-03 · art · mb · 1024x1364"
+    },
+    "home.characters.character-03.art": {
+      "file": "assets/images/home/characters/character-03/art.webp",
+      "acceptedMime": [
+        "image/webp",
+        "image/png",
+        "image/avif"
+      ],
+      "label": "characters 15 - NV3 Ảnh lớn",
+      "description": "characters · character-03 · art · 1780x1090"
+    },
+    "home.characters.character-03.info": {
+      "file": "assets/images/home/characters/character-03/info.webp",
+      "acceptedMime": [
+        "image/webp",
+        "image/png",
+        "image/avif"
+      ],
+      "label": "characters 16 - NV3 Thông tin",
+      "description": "characters · character-03 · info · 335x300"
+    },
+    "home.characters.character-03.name": {
+      "file": "assets/images/home/characters/character-03/name.webp",
+      "acceptedMime": [
+        "image/webp",
+        "image/png",
+        "image/avif"
+      ],
+      "label": "characters 17 - NV3 Tên",
+      "description": "characters · character-03 · name · 366x713"
+    },
+    "home.characters.character-03.skill.mb": {
+      "file": "assets/images/home/characters/character-03/skill--mb.webp",
+      "acceptedMime": [
+        "image/webp",
+        "image/png",
+        "image/avif"
+      ],
+      "label": "characters 18 - NV3 Kỹ năng (MB)",
+      "description": "characters · character-03 · skill · mb · 144x537"
+    },
+    "home.characters.character-03.skill": {
+      "file": "assets/images/home/characters/character-03/skill.webp",
+      "acceptedMime": [
+        "image/webp",
+        "image/png",
+        "image/avif"
+      ],
+      "label": "characters 18 - NV3 Kỹ năng",
+      "description": "characters · character-03 · skill · 247x238"
+    },
+    "home.characters.character-03.thumb": {
+      "file": "assets/images/home/characters/character-03/thumb.webp",
+      "acceptedMime": [
+        "image/webp",
+        "image/png",
+        "image/avif"
+      ],
+      "label": "characters 19 - NV3 Ảnh nhỏ",
+      "description": "characters · character-03 · thumb · 192x193"
+    },
+    "home.characters.character-04.art.mb": {
+      "file": "assets/images/home/characters/character-04/art--mb.webp",
+      "acceptedMime": [
+        "image/webp",
+        "image/png",
+        "image/avif"
+      ],
+      "label": "characters 20 - NV4 Ảnh lớn (MB)",
+      "description": "characters · character-04 · art · mb · 1024x1364"
+    },
+    "home.characters.character-04.art": {
+      "file": "assets/images/home/characters/character-04/art.webp",
+      "acceptedMime": [
+        "image/webp",
+        "image/png",
+        "image/avif"
+      ],
+      "label": "characters 20 - NV4 Ảnh lớn",
+      "description": "characters · character-04 · art · 1780x1090"
+    },
+    "home.characters.character-04.info": {
+      "file": "assets/images/home/characters/character-04/info.webp",
+      "acceptedMime": [
+        "image/webp",
+        "image/png",
+        "image/avif"
+      ],
+      "label": "characters 21 - NV4 Thông tin",
+      "description": "characters · character-04 · info · 335x300"
+    },
+    "home.characters.character-04.name": {
+      "file": "assets/images/home/characters/character-04/name.webp",
+      "acceptedMime": [
+        "image/webp",
+        "image/png",
+        "image/avif"
+      ],
+      "label": "characters 22 - NV4 Tên",
+      "description": "characters · character-04 · name · 366x713"
+    },
+    "home.characters.character-04.skill.mb": {
+      "file": "assets/images/home/characters/character-04/skill--mb.webp",
+      "acceptedMime": [
+        "image/webp",
+        "image/png",
+        "image/avif"
+      ],
+      "label": "characters 23 - NV4 Kỹ năng (MB)",
+      "description": "characters · character-04 · skill · mb · 144x537"
+    },
+    "home.characters.character-04.skill": {
+      "file": "assets/images/home/characters/character-04/skill.webp",
+      "acceptedMime": [
+        "image/webp",
+        "image/png",
+        "image/avif"
+      ],
+      "label": "characters 23 - NV4 Kỹ năng",
+      "description": "characters · character-04 · skill · 247x238"
+    },
+    "home.characters.character-04.thumb": {
+      "file": "assets/images/home/characters/character-04/thumb.webp",
+      "acceptedMime": [
+        "image/webp",
+        "image/png",
+        "image/avif"
+      ],
+      "label": "characters 24 - NV4 Ảnh nhỏ",
+      "description": "characters · character-04 · thumb · 192x193"
+    },
+    "home.characters.title-characters": {
+      "file": "assets/images/home/characters/title-characters.webp",
+      "acceptedMime": [
+        "image/webp",
+        "image/png",
+        "image/avif"
+      ],
+      "label": "characters 25 - Tiêu đề nhân vật",
+      "description": "characters · title · 1189x154"
+    },
+    "home.features.bg-features.mb": {
+      "file": "assets/images/home/features/bg-features--mb.webp",
+      "acceptedMime": [
+        "image/webp",
+        "image/png",
+        "image/avif"
+      ],
+      "label": "features 01 - Nền tính năng (MB)",
+      "description": "features · bg · mb · 1024x1085"
+    },
+    "home.features.bg-features": {
+      "file": "assets/images/home/features/bg-features.webp",
+      "acceptedMime": [
+        "image/webp",
+        "image/png",
+        "image/avif"
+      ],
+      "label": "features 01 - Nền tính năng",
+      "description": "features · bg · 1920x970"
+    },
+    "home.features.btn-arrow-next": {
+      "file": "assets/images/home/features/btn-arrow-next.webp",
+      "acceptedMime": [
+        "image/webp",
+        "image/png",
+        "image/avif"
+      ],
+      "label": "features 02 - Nút mũi tên phải",
+      "description": "features · btn · 127x122"
+    },
+    "home.features.frame-slide": {
+      "file": "assets/images/home/features/frame-slide.png",
+      "acceptedMime": [
+        "image/png",
+        "image/webp",
+        "image/avif"
+      ],
+      "label": "features 03 - Khung slide",
+      "description": "features · frame · 898x507"
+    },
+    "home.features.icon-bullet-active": {
+      "file": "assets/images/home/features/icon-bullet-active.png",
+      "acceptedMime": [
+        "image/png",
+        "image/webp",
+        "image/avif",
+        "image/svg+xml"
+      ],
+      "label": "features 05 - Icon chấm chọn",
+      "description": "features · icon · 51x51"
+    },
+    "home.features.icon-bullet": {
+      "file": "assets/images/home/features/icon-bullet.png",
+      "acceptedMime": [
+        "image/png",
+        "image/webp",
+        "image/avif",
+        "image/svg+xml"
+      ],
+      "label": "features 04 - Icon chấm",
+      "description": "features · icon · 51x51"
+    },
+    "home.features.img-feature-01": {
+      "file": "assets/images/home/features/img-feature-01.png",
+      "acceptedMime": [
+        "image/png",
+        "image/webp",
+        "image/avif"
+      ],
+      "label": "features 06 - Ảnh tính năng 1",
+      "description": "features · img · 1920x1080"
+    },
+    "home.features.img-feature-02": {
+      "file": "assets/images/home/features/img-feature-02.png",
+      "acceptedMime": [
+        "image/png",
+        "image/webp",
+        "image/avif"
+      ],
+      "label": "features 07 - Ảnh tính năng 2",
+      "description": "features · img · 1920x1080"
+    },
+    "home.features.img-feature-03": {
+      "file": "assets/images/home/features/img-feature-03.png",
+      "acceptedMime": [
+        "image/png",
+        "image/webp",
+        "image/avif"
+      ],
+      "label": "features 08 - Ảnh tính năng 3",
+      "description": "features · img · 1920x1080"
+    },
+    "home.features.img-feature-04": {
+      "file": "assets/images/home/features/img-feature-04.png",
+      "acceptedMime": [
+        "image/png",
+        "image/webp",
+        "image/avif"
+      ],
+      "label": "features 09 - Ảnh tính năng 4",
+      "description": "features · img · 1920x1080"
+    },
+    "home.features.img-feature-05": {
+      "file": "assets/images/home/features/img-feature-05.png",
+      "acceptedMime": [
+        "image/png",
+        "image/webp",
+        "image/avif"
+      ],
+      "label": "features 10 - Ảnh tính năng 5",
+      "description": "features · img · 1920x1080"
+    },
+    "home.features.line-pagination": {
+      "file": "assets/images/home/features/line-pagination.png",
+      "acceptedMime": [
+        "image/png",
+        "image/webp",
+        "image/avif"
+      ],
+      "label": "features 11 - Đường kẻ phân trang",
+      "description": "features · line · 529x26"
+    },
+    "home.features.title-features": {
+      "file": "assets/images/home/features/title-features.webp",
+      "acceptedMime": [
+        "image/webp",
+        "image/png",
+        "image/avif"
+      ],
+      "label": "features 12 - Tiêu đề tính năng",
+      "description": "features · title · 1189x154"
+    },
+    "home.hero.bg-hero.mb": {
+      "file": "assets/images/home/hero/bg-hero--mb.webp",
+      "acceptedMime": [
+        "image/webp",
+        "image/png",
+        "image/avif"
+      ],
+      "label": "hero 01 - Nền hero (MB)",
+      "description": "hero · bg · mb · 1024x1365"
+    },
+    "home.hero.bg-hero": {
+      "file": "assets/images/home/hero/bg-hero.webp",
+      "acceptedMime": [
+        "image/webp",
+        "image/png",
+        "image/avif"
+      ],
+      "label": "hero 01 - Nền hero",
+      "description": "hero · bg · 1920x978"
+    },
+    "home.hero.btn-play-video": {
+      "file": "assets/images/home/hero/btn-play-video.webp",
+      "acceptedMime": [
+        "image/webp",
+        "image/png",
+        "image/avif"
+      ],
+      "label": "hero 02 - Nút xem video",
+      "description": "hero · btn · 320x186"
+    },
+    "home.hero.btn-social-community": {
+      "file": "assets/images/home/hero/btn-social-community.webp",
+      "acceptedMime": [
+        "image/webp",
+        "image/png",
+        "image/avif"
+      ],
+      "label": "hero 03 - Nút MXH cộng đồng",
+      "description": "hero · btn · 109x105"
+    },
+    "home.hero.btn-social-fanpage": {
+      "file": "assets/images/home/hero/btn-social-fanpage.webp",
+      "acceptedMime": [
+        "image/webp",
+        "image/png",
+        "image/avif"
+      ],
+      "label": "hero 04 - Nút MXH Fanpage",
+      "description": "hero · btn · 109x105"
+    },
+    "home.hero.btn-social-home": {
+      "file": "assets/images/home/hero/btn-social-home.webp",
+      "acceptedMime": [
+        "image/webp",
+        "image/png",
+        "image/avif"
+      ],
+      "label": "hero 05 - Nút MXH trang chủ",
+      "description": "hero · btn · 109x105"
+    },
+    "home.hero.btn-social-payment": {
+      "file": "assets/images/home/hero/btn-social-payment.webp",
+      "acceptedMime": [
+        "image/webp",
+        "image/png",
+        "image/avif"
+      ],
+      "label": "hero 06 - Nút MXH nạp thẻ",
+      "description": "hero · btn · 109x105"
+    },
+    "home.hero.btn-social-tiktok": {
+      "file": "assets/images/home/hero/btn-social-tiktok.webp",
+      "acceptedMime": [
+        "image/webp",
+        "image/png",
+        "image/avif"
+      ],
+      "label": "hero 07 - Nút MXH TikTok",
+      "description": "hero · btn · 109x105"
+    },
+    "home.ranking.bg-ranking.mb": {
+      "file": "assets/images/home/ranking/bg-ranking--mb.webp",
+      "acceptedMime": [
+        "image/webp",
+        "image/png",
+        "image/avif"
+      ],
+      "label": "ranking 01 - Nền BXH (MB)",
+      "description": "ranking · bg · mb · 1024x1040"
+    },
+    "home.ranking.bg-ranking": {
+      "file": "assets/images/home/ranking/bg-ranking.webp",
+      "acceptedMime": [
+        "image/webp",
+        "image/png",
+        "image/avif"
+      ],
+      "label": "ranking 01 - Nền BXH",
+      "description": "ranking · bg · 1920x1140"
+    },
+    "home.ranking.btn-tab-cluster": {
+      "file": "assets/images/home/ranking/btn-tab-cluster.png",
+      "acceptedMime": [
+        "image/png",
+        "image/webp",
+        "image/avif"
+      ],
+      "label": "ranking 02 - Nút tab cụm",
+      "description": "ranking · btn · 286x61"
+    },
+    "home.ranking.btn-tab-guild": {
+      "file": "assets/images/home/ranking/btn-tab-guild.png",
+      "acceptedMime": [
+        "image/png",
+        "image/webp",
+        "image/avif"
+      ],
+      "label": "ranking 03 - Nút tab bang hội",
+      "description": "ranking · btn · 286x61"
+    },
+    "home.ranking.btn-tab-server": {
+      "file": "assets/images/home/ranking/btn-tab-server.png",
+      "acceptedMime": [
+        "image/png",
+        "image/webp",
+        "image/avif"
+      ],
+      "label": "ranking 04 - Nút tab server",
+      "description": "ranking · btn · 286x61"
+    },
+    "home.ranking.icon-top-1": {
+      "file": "assets/images/home/ranking/icon-top-1.png",
+      "acceptedMime": [
+        "image/png",
+        "image/webp",
+        "image/avif",
+        "image/svg+xml"
+      ],
+      "label": "ranking 05 - Hạng 1",
+      "description": "ranking · icon · 62x54"
+    },
+    "home.ranking.icon-top-2": {
+      "file": "assets/images/home/ranking/icon-top-2.png",
+      "acceptedMime": [
+        "image/png",
+        "image/webp",
+        "image/avif",
+        "image/svg+xml"
+      ],
+      "label": "ranking 06 - Hạng 2",
+      "description": "ranking · icon · 62x54"
+    },
+    "home.ranking.icon-top-3": {
+      "file": "assets/images/home/ranking/icon-top-3.png",
+      "acceptedMime": [
+        "image/png",
+        "image/webp",
+        "image/avif",
+        "image/svg+xml"
+      ],
+      "label": "ranking 07 - Hạng 3",
+      "description": "ranking · icon · 62x54"
+    },
+    "home.ranking.title-ranking": {
+      "file": "assets/images/home/ranking/title-ranking.png",
+      "acceptedMime": [
+        "image/png",
+        "image/webp",
+        "image/avif"
+      ],
+      "label": "ranking 08 - Tiêu đề BXH",
+      "description": "ranking · title · 1189x154"
+    },
+    "layout.mobile-header.btn-download": {
+      "file": "assets/images/layout/mobile-header/btn-download.webp",
+      "acceptedMime": [
+        "image/webp",
+        "image/png",
+        "image/avif"
+      ],
+      "label": "mobile-header 01 - Nút tải game",
+      "description": "mobile-header · btn · 306x103"
+    },
+    "layout.mobile-header.btn-menu": {
+      "file": "assets/images/layout/mobile-header/btn-menu.png",
+      "acceptedMime": [
+        "image/png",
+        "image/webp",
+        "image/avif",
+        "image/svg+xml"
+      ],
+      "label": "mobile-header 02 - Nút menu",
+      "description": "mobile-header · btn · 62x52"
+    },
+    "layout.mobile-menu.icon-community": {
+      "file": "assets/images/layout/mobile-menu/icon-community.png",
+      "acceptedMime": [
+        "image/png",
+        "image/webp",
+        "image/avif",
+        "image/svg+xml"
+      ],
+      "label": "mobile-menu 01 - Icon cộng đồng",
+      "description": "mobile-menu · icon · 35x34"
+    },
+    "layout.mobile-menu.icon-fanpage": {
+      "file": "assets/images/layout/mobile-menu/icon-fanpage.png",
+      "acceptedMime": [
+        "image/png",
+        "image/webp",
+        "image/avif",
+        "image/svg+xml"
+      ],
+      "label": "mobile-menu 02 - Icon Fanpage",
+      "description": "mobile-menu · icon · 35x34"
+    },
+    "layout.mobile-menu.icon-home": {
+      "file": "assets/images/layout/mobile-menu/icon-home.png",
+      "acceptedMime": [
+        "image/png",
+        "image/webp",
+        "image/avif",
+        "image/svg+xml"
+      ],
+      "label": "mobile-menu 03 - Icon trang chủ",
+      "description": "mobile-menu · icon · 35x34"
+    },
+    "layout.mobile-menu.icon-news": {
+      "file": "assets/images/layout/mobile-menu/icon-news.png",
+      "acceptedMime": [
+        "image/png",
+        "image/webp",
+        "image/avif",
+        "image/svg+xml"
+      ],
+      "label": "mobile-menu 04 - Icon tin tức",
+      "description": "mobile-menu · icon · 35x34"
+    },
+    "layout.mobile-menu.icon-payment": {
+      "file": "assets/images/layout/mobile-menu/icon-payment.png",
+      "acceptedMime": [
+        "image/png",
+        "image/webp",
+        "image/avif",
+        "image/svg+xml"
+      ],
+      "label": "mobile-menu 05 - Icon nạp thẻ",
+      "description": "mobile-menu · icon · 35x34"
+    },
+    "layout.mobile-menu.icon-support": {
+      "file": "assets/images/layout/mobile-menu/icon-support.png",
+      "acceptedMime": [
+        "image/png",
+        "image/webp",
+        "image/avif",
+        "image/svg+xml"
+      ],
+      "label": "mobile-menu 06 - Icon hỗ trợ",
+      "description": "mobile-menu · icon · 35x34"
+    },
+    "layout.section-nav.line-nav": {
+      "file": "assets/images/layout/section-nav/line-nav.png",
+      "acceptedMime": [
+        "image/png",
+        "image/webp",
+        "image/avif"
+      ],
+      "label": "section-nav 01 - Đường kẻ điều hướng",
+      "description": "section-nav · line · 2x366"
+    },
+    "layout.side-menu.bg-side-menu": {
+      "file": "assets/images/layout/side-menu/bg-side-menu.webp",
+      "acceptedMime": [
+        "image/webp",
+        "image/png",
+        "image/avif"
+      ],
+      "label": "side-menu 01 - Nền menu bên",
+      "description": "side-menu · bg · 183x663"
+    },
+    "layout.side-menu.btn-apk": {
+      "file": "assets/images/layout/side-menu/btn-apk.webp",
+      "acceptedMime": [
+        "image/webp",
+        "image/png",
+        "image/avif"
+      ],
+      "label": "side-menu 02 - Nút APK",
+      "description": "side-menu · btn · 203x61"
+    },
+    "layout.side-menu.btn-appstore": {
+      "file": "assets/images/layout/side-menu/btn-appstore.webp",
+      "acceptedMime": [
+        "image/webp",
+        "image/png",
+        "image/avif"
+      ],
+      "label": "side-menu 03 - Nút App Store",
+      "description": "side-menu · btn · 203x61"
+    },
+    "layout.side-menu.btn-googleplay": {
+      "file": "assets/images/layout/side-menu/btn-googleplay.webp",
+      "acceptedMime": [
+        "image/webp",
+        "image/png",
+        "image/avif"
+      ],
+      "label": "side-menu 04 - Nút Google Play",
+      "description": "side-menu · btn · 203x61"
+    },
+    "layout.side-menu.btn-payment": {
+      "file": "assets/images/layout/side-menu/btn-payment.webp",
+      "acceptedMime": [
+        "image/webp",
+        "image/png",
+        "image/avif"
+      ],
+      "label": "side-menu 05 - Nút nạp thẻ",
+      "description": "side-menu · btn · 203x61"
+    },
+    "layout.side-menu.btn-play-now": {
+      "file": "assets/images/layout/side-menu/btn-play-now.webp",
+      "acceptedMime": [
+        "image/webp",
+        "image/png",
+        "image/avif"
+      ],
+      "label": "side-menu 06 - Nút chơi ngay",
+      "description": "side-menu · btn · 195x193"
+    },
+    "layout.side-menu.img-qrcode": {
+      "file": "assets/images/layout/side-menu/img-qrcode.webp",
+      "acceptedMime": [
+        "image/webp",
+        "image/png",
+        "image/avif"
+      ],
+      "label": "side-menu 07 - Ảnh mã QR",
+      "description": "side-menu · fallback · 135x131"
+    },
+    "layout.video-modal.icon-close": {
+      "file": "assets/images/layout/video-modal/icon-close.png",
+      "acceptedMime": [
+        "image/png",
+        "image/webp",
+        "image/avif",
+        "image/svg+xml"
+      ],
+      "label": "video-modal 01 - Icon đóng",
+      "description": "video-modal · icon · 77x77"
+    },
+    "shared.bg-news-content.mb": {
+      "file": "assets/images/news/bg-news-content--mb.webp",
+      "acceptedMime": [
+        "image/webp",
+        "image/png",
+        "image/avif"
+      ],
+      "label": "shared 01 - Nền nội dung (MB)",
+      "description": "shared · bg · mb · 424x1280"
+    },
+    "shared.bg-news-content": {
+      "file": "assets/images/news/bg-news-content.webp",
+      "acceptedMime": [
+        "image/webp",
+        "image/png",
+        "image/avif"
+      ],
+      "label": "shared 01 - Nền nội dung",
+      "description": "shared · bg · 1195x1280"
+    },
+    "news.news-list.bg-tab-active": {
+      "file": "assets/images/news/bg-tab-active.png",
+      "acceptedMime": [
+        "image/png",
+        "image/webp",
+        "image/avif"
+      ],
+      "label": "news-list 01 - Nền tab chọn",
+      "description": "news-list · bg · 2170x328"
+    },
+    "news.news-detail.icon-breadcrumb-arrow": {
+      "file": "assets/images/news/icon-breadcrumb-arrow.png",
+      "acceptedMime": [
+        "image/png",
+        "image/webp",
+        "image/avif",
+        "image/svg+xml"
+      ],
+      "label": "news-detail 01 - Icon mũi tên",
+      "description": "news-detail · icon · 21x24"
+    },
+    "news.news-detail.icon-home": {
+      "file": "assets/images/news/icon-home.png",
+      "acceptedMime": [
+        "image/png",
+        "image/webp",
+        "image/avif",
+        "image/svg+xml"
+      ],
+      "label": "news-detail 02 - Icon trang chủ",
+      "description": "news-detail · icon · 1254x1254"
+    },
+    "layout.document.favicon": {
+      "file": "favicon.png",
+      "acceptedMime": [
+        "image/png",
+        "image/webp",
+        "image/avif",
+        "image/svg+xml"
+      ],
+      "label": "document 01 - Favicon",
+      "description": "document · 32x32"
+    }
+  }
+}

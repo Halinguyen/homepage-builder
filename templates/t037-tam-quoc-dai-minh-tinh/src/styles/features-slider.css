@@ -1,0 +1,12 @@
+/* =============================================================================
+   FEATURES SLIDER — style của Swiper trong block `features-slider`
+   Viết ngoài @layer để thắng class tiện ích `opacity-*` đặt trên từng slide.
+   ============================================================================= */
+
+/* Slide không ở giữa bị xám bớt; slide ngoài vùng nhìn thấy thì ẩn hẳn. */
+[data-block="features-slider"] .swiper-slide:not(.swiper-slide-active) {
+  filter: grayscale(0.6);
+}
+[data-block="features-slider"] .swiper-slide:not(.swiper-slide-visible) {
+  opacity: 0;
+}

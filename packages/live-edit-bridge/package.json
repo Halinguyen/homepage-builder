@@ -1,0 +1,28 @@
+{
+  "name": "@wp/live-edit-bridge",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Sửa trực tiếp trên site: script cầu nối chạy trong trang template (postMessage với editor) và dev proxy chèn script vào template đang chạy.",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "bin": {
+    "wp-live-edit-proxy": "./dist/dev-proxy.js"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "dev": "tsc -p tsconfig.json --watch --preserveWatchOutput",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run",
+    "proxy": "node dist/dev-proxy.js"
+  },
+  "devDependencies": {
+    "vitest": "4.1.12"
+  }
+}

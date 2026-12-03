@@ -1,0 +1,243 @@
+// Schema cốt lõi theo KIEN_TRUC.md mục 6. Binary asset KHÔNG lưu ở đây: chỉ metadata và object key.
+// CHECK cho các cột `status` (khớp enum zod trong @wp/contracts) nằm trong migration `*_postgres_queue`.
+// Người dùng không có bảng: các cột *_by / actor_id / requested_by lưu `sub` của VLIVE IAM (text, không FK).
+
+generator client {
+  provider            = "prisma-client"
+  output              = "../src/generated"
+  moduleFormat        = "esm"
+  importFileExtension = "js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Repository {
+  id            String     @id @default(uuid(7)) @db.Uuid
+  name          String
+  provider      String
+  remoteUrl     String     @map("remote_url")
+  defaultBranch String     @default("main") @map("default_branch")
+  /// Tham chiếu secret manager, không bao giờ là token.
+  credentialRef String?    @map("credential_ref")
+  createdAt     DateTime   @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt     DateTime   @updatedAt @map("updated_at") @db.Timestamptz(3)
+  templates     Template[]
+
+  @@map("repositories")
+}
+
+model Template {
+  id                    String     @id @default(uuid(7)) @db.Uuid
+  repositoryId          String     @map("repository_id") @db.Uuid
+  name                  String
+  adapterKey            String     @map("adapter_key")
+  adapterVersion        String     @default("0.0.0") @map("adapter_version")
+  manifestSchemaVersion Int        @default(1) @map("manifest_schema_version")
+  config                Json       @default("{}") @map("config_json")
+  status                String     @default("ACTIVE")
+  repository            Repository @relation(fields: [repositoryId], references: [id], onDelete: Restrict)
+  projects              Project[]
+
+  @@unique([repositoryId, adapterKey])
+  @@map("templates")
+}
+
+model Project {
+  id              String            @id @default(uuid(7)) @db.Uuid
+  name            String
+  templateId      String            @map("template_id") @db.Uuid
+  /// Ref người dùng yêu cầu (branch hoặc SHA); `sourceCommitSha` là bản đã resolve, bất biến.
+  ref             String?
+  sourceCommitSha String?           @map("source_commit_sha")
+  /// ID game trên VPlay Hub CMS (`GAMEHUBID` của template, vd "35"). Null = site dùng dữ liệu mẫu (mock).
+  /// Template đọc lúc build: đổi giá trị thì preview/deploy phải build lại. Xem docs/architecture/hub-integration.md.
+  gameId          String?           @map("game_id")
+  status          String            @default("DRAFT")
+  analysis        Json?             @map("analysis_json")
+  createdBy       String            @map("created_by")
+  createdAt       DateTime          @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt       DateTime          @updatedAt @map("updated_at") @db.Timestamptz(3)
+  template        Template          @relation(fields: [templateId], references: [id], onDelete: Restrict)
+  manifests       ProjectManifest[]
+  assets          Asset[]
+  previewSessions PreviewSession[]
+  deployments     Deployment[]
+  jobs            Job[]
+  auditLogs       AuditLog[]
+  aiGenerations   AiGeneration[]
+
+  @@index([templateId])
+  @@index([createdAt(sort: Desc)])
+  @@map("projects")
+}
+
+model ProjectManifest {
+  id              String           @id @default(uuid(7)) @db.Uuid
+  projectId       String           @map("project_id") @db.Uuid
+  version         Int
+  schemaVersion   Int              @map("schema_version")
+  manifest        Json             @map("manifest_json")
+  createdBy       String           @map("created_by")
+  createdAt       DateTime         @default(now()) @map("created_at") @db.Timestamptz(3)
+  project         Project          @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  previewSessions PreviewSession[]
+  deployments     Deployment[]
+
+  @@unique([projectId, version])
+  @@index([projectId, createdAt(sort: Desc)])
+  @@map("project_manifests")
+}
+
+model Asset {
+  id               String   @id @default(uuid(7)) @db.Uuid
+  projectId        String   @map("project_id") @db.Uuid
+  assetKey         String   @map("asset_key")
+  objectKey        String   @unique @map("object_key")
+  originalFilename String   @map("original_filename")
+  mimeType         String   @map("mime_type")
+  sizeBytes        BigInt   @map("size_bytes")
+  checksum         String?
+  /// PENDING: đã cấp upload session; READY: đã kiểm file signature/size sau upload; REJECTED: file sai, đã xoá object.
+  status           String   @default("PENDING")
+  /// `upload` (người dùng tải lên) | `ai` (worker sinh, docs/architecture/ai-image-generation.md). Manifest không phân biệt.
+  source           String   @default("upload")
+  /// Generation sinh ra asset này (chỉ với `source = 'ai'`).
+  generationId     String?  @map("generation_id") @db.Uuid
+  createdAt        DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+  project          Project  @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  generation       AiGeneration? @relation(fields: [generationId], references: [id], onDelete: SetNull)
+
+  @@index([projectId, assetKey])
+  @@index([generationId])
+  @@index([source, createdAt])
+  @@map("assets")
+}
+
+/// Một lần sinh ảnh AI cho một slot (docs/architecture/ai-image-generation.md mục 6). Không lưu API key, header hay response thô
+/// của provider. `prompt` là nội dung người dùng nhập: được lưu, KHÔNG ghi vào log ứng dụng.
+/// CHECK `status`, `assets.source` và loại job `generate` nằm trong migration `*_ai_generations`.
+model AiGeneration {
+  id             String    @id @default(uuid(7)) @db.Uuid
+  projectId      String    @map("project_id") @db.Uuid
+  assetKey       String    @map("asset_key")
+  jobId          String?   @map("job_id") @db.Uuid
+  idempotencyKey String    @map("idempotency_key")
+  /// Driver worker sẽ dùng (`noop` | `gemini`); worker ghi lại driver thật khi chạy.
+  provider       String
+  model          String?
+  prompt         String
+  /// Prompt cuối cùng worker gửi provider (prompt người dùng + phần hệ thống thêm), để giải thích kết quả.
+  finalPrompt    String?   @map("final_prompt")
+  /// Số ảnh yêu cầu (1–4): hạn mức theo ngày cộng cột này.
+  count          Int
+  /// Ảnh chụp tham số lúc tạo: preset, width, height, acceptedMime, outputMime, transparent, originalMime, section, colors.
+  params         Json
+  status         String    @default("QUEUED")
+  errorCode      String?   @map("error_code")
+  errorMessage   String?   @map("error_message")
+  /// Cảnh báo của bước xử lý ảnh (vd. cần nền trong suốt mà ảnh không có alpha).
+  warnings       Json      @default("[]")
+  /// Đơn vị chi phí provider báo về (Gemini: số ảnh trả về), để thống kê.
+  usageUnits     Decimal?  @map("usage_units") @db.Decimal(12, 4)
+  /// `sub` IAM của người yêu cầu.
+  requestedBy    String    @map("requested_by")
+  createdAt      DateTime  @default(now()) @map("created_at") @db.Timestamptz(3)
+  finishedAt     DateTime? @map("finished_at") @db.Timestamptz(3)
+  project        Project   @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  assets         Asset[]
+
+  @@unique([projectId, idempotencyKey])
+  @@index([projectId, assetKey, createdAt(sort: Desc)])
+  @@index([projectId, createdAt])
+  @@index([requestedBy, createdAt])
+  @@map("ai_generations")
+}
+
+model PreviewSession {
+  id              String          @id @default(uuid(7)) @db.Uuid
+  projectId       String          @map("project_id") @db.Uuid
+  manifestVersion Int             @map("manifest_version")
+  runtimeId       String?         @map("runtime_id")
+  previewUrl      String?         @map("preview_url")
+  status          String          @default("QUEUED")
+  expiresAt       DateTime?       @map("expires_at") @db.Timestamptz(3)
+  createdAt       DateTime        @default(now()) @map("created_at") @db.Timestamptz(3)
+  project         Project         @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  /// NoAction: xoá project thì cascade xoá cả phiên lẫn manifest; FK chỉ chặn trỏ tới version không tồn tại.
+  manifest        ProjectManifest @relation(fields: [projectId, manifestVersion], references: [projectId, version], onDelete: NoAction)
+
+  @@index([projectId, createdAt(sort: Desc)])
+  @@index([status, expiresAt])
+  @@map("preview_sessions")
+}
+
+model Deployment {
+  id              String          @id @default(uuid(7)) @db.Uuid
+  projectId       String          @map("project_id") @db.Uuid
+  manifestVersion Int             @map("manifest_version")
+  sourceCommitSha String          @map("source_commit_sha")
+  adapterVersion  String?         @map("adapter_version")
+  status          String          @default("QUEUED")
+  artifactRef     String?         @map("artifact_ref")
+  targetRef       String?         @map("target_ref")
+  deploymentUrl   String?         @map("deployment_url")
+  createdAt       DateTime        @default(now()) @map("created_at") @db.Timestamptz(3)
+  finishedAt      DateTime?       @map("finished_at") @db.Timestamptz(3)
+  project         Project         @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  /// NoAction: xoá project thì cascade xoá cả deployment lẫn manifest; FK chỉ chặn trỏ tới version không tồn tại.
+  manifest        ProjectManifest @relation(fields: [projectId, manifestVersion], references: [projectId, version], onDelete: NoAction)
+
+  @@index([projectId, createdAt(sort: Desc)])
+  @@map("deployments")
+}
+
+/// Bảng `jobs` vừa là bản ghi trạng thái vừa là hàng đợi (Postgres, không Redis): worker nhận việc bằng
+/// `FOR UPDATE SKIP LOCKED` (xem `src/jobs.ts`).
+/// Có trong migration (Prisma không biểu diễn được): CHECK cho `status`/`job_type`, và unique index một phần
+/// `jobs_active_project_type_key` trên (project_id, job_type) khi job còn QUEUED/RUNNING/RETRYING, chỉ với clone/analyze/deploy.
+model Job {
+  id            String    @id @default(uuid(7)) @db.Uuid
+  projectId     String?   @map("project_id") @db.Uuid
+  jobType       String    @map("job_type")
+  status        String    @default("QUEUED")
+  /// Payload theo `jobPayloadSchemas` của @wp/contracts. Không có secret.
+  payload       Json?     @map("payload_json")
+  progress      Int       @default(0)
+  attempts      Int       @default(0)
+  maxAttempts   Int       @default(3) @map("max_attempts")
+  /// Thời điểm sớm nhất được nhận (retry đặt lùi theo backoff).
+  runAt         DateTime  @default(now()) @map("run_at") @db.Timestamptz(3)
+  /// Heartbeat của worker đang giữ job; quá lease thì job được thu hồi.
+  lockedAt      DateTime? @map("locked_at") @db.Timestamptz(3)
+  correlationId String    @map("correlation_id")
+  requestedBy   String    @map("requested_by")
+  errorCode     String?   @map("error_code")
+  errorMessage  String?   @map("error_message")
+  startedAt     DateTime? @map("started_at") @db.Timestamptz(3)
+  finishedAt    DateTime? @map("finished_at") @db.Timestamptz(3)
+  createdAt     DateTime  @default(now()) @map("created_at") @db.Timestamptz(3)
+  project       Project?  @relation(fields: [projectId], references: [id], onDelete: SetNull)
+
+  @@index([projectId, createdAt(sort: Desc)])
+  @@index([status, runAt])
+  @@map("jobs")
+}
+
+model AuditLog {
+  id           String   @id @default(uuid(7)) @db.Uuid
+  actorId      String   @map("actor_id")
+  projectId    String?  @map("project_id") @db.Uuid
+  action       String
+  resourceType String   @map("resource_type")
+  resourceId   String?  @map("resource_id")
+  /// Không bao giờ chứa secret hoặc token.
+  changes      Json?    @map("changes_json")
+  createdAt    DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+  project      Project? @relation(fields: [projectId], references: [id], onDelete: SetNull)
+
+  @@index([projectId, createdAt(sort: Desc)])
+  @@index([actorId, createdAt(sort: Desc)])
+  @@map("audit_logs")
+}

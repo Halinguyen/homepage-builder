@@ -1,0 +1,20 @@
+# ADR 0002 — Đăng nhập BFF, uỷ quyền hoàn toàn cho VLIVE IAM
+
+> Phần Redis/BullMQ đã thay bởi ADR 0005 (nhiều replica API thì lưu phiên ở bảng `sessions` trong Postgres).
+
+- Trạng thái: Accepted. Chi tiết: KIEN_TRUC mục 24, `../architecture/auth.md`.
+
+## Quyết định
+
+- Không tự làm đăng nhập, mật khẩu, MFA, bảng role. Backend NestJS là BFF dùng Authorization Code + PKCE S256 với VLIVE IAM.
+- Phiên là cookie HttpOnly + bản ghi phía server; token IAM không tới trình duyệt.
+- Quyền luôn hỏi IAM (`/v1/authz/check`), không đọc từ JWT; cache tối đa 30 giây.
+- IAM lỗi → 503 (fail-closed), không gộp vào 403.
+- `SessionStore` là abstract; bản hiện tại nằm trong bộ nhớ (một instance).
+
+## Hệ quả
+
+- Chạy nhiều replica API cần hiện thực `SessionStore` trên Redis trước.
+- FE và API phải cùng site (cookie `SameSite=Lax`).
+- Thu hồi quyền có hiệu lực trong khoảng 35 giây.
+- Mọi vai trò trong catalog phải tự chứa `app:access`.

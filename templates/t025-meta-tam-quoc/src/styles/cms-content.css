@@ -1,0 +1,66 @@
+/* =============================================================================
+   CMS CONTENT — style cho HTML bài viết do CMS (CKEditor) sinh ra.
+   Áp dụng cho phần tử có class `cms-content`
+   (xem src/components/sections/news/NewsDetailSection.tsx).
+
+   Vì nội dung là HTML thô từ CMS (không gắn được class Tailwind), style cho các
+   thẻ con viết bằng CSS thường tại đây. Số đo dùng `--spacing(n)` = n px thiết kế
+   (desktop 1920 / mobile 768), giống class Tailwind ở phần còn lại của site.
+
+   Gồm 2 phần:
+   1. Khôi phục mặc định của trình duyệt mà Tailwind preflight đã xoá (bản gốc
+      không reset CSS nên tiêu đề, danh sách, link trong bài hiển thị theo mặc định).
+   2. Style bảng và ảnh trong bài (bản gốc: `.article-content table / img`).
+   ============================================================================= */
+
+@layer base {
+  /* --- 1. Khôi phục mặc định trình duyệt --- */
+  .cms-content :is(h1, h2, h3, h4, h5, h6) {
+    font-size: revert;
+    font-weight: revert;
+  }
+  .cms-content :is(ul, ol) {
+    list-style: revert;
+  }
+  .cms-content :is(b, strong) {
+    font-weight: bold;
+  }
+
+  /* --- 2. Bảng trong bài: viền vàng, hàng tiêu đề tím dính trên cùng khi cuộn --- */
+  .cms-content table {
+    margin-top: --spacing(20);
+    width: 100%;
+    border-collapse: collapse;
+    border-spacing: 0;
+    /* Viền 0.052vw (= 1px ở 1920): bản gốc không đổi ở mobile nên giữ dạng vw */
+    border: 0.0520833333vw solid #cea564;
+    font-family: var(--font-sans);
+  }
+  .cms-content table :is(td, th) {
+    padding: --spacing(8);
+    text-align: center;
+    border: 0.0520833333vw solid #cea564;
+    color: #393563;
+    font-size: --spacing(20);
+  }
+  .cms-content table thead {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+  }
+  .cms-content table thead th {
+    padding: --spacing(10);
+    text-transform: uppercase;
+    color: #fff;
+    background: #393563;
+    font-size: --spacing(20);
+  }
+
+  /* --- Ảnh trong bài: không tràn khung, canh giữa --- */
+  .cms-content img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    margin: --spacing(20) auto;
+  }
+}

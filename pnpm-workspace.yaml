@@ -1,0 +1,21 @@
+packages:
+  - apps/*
+  - packages/*
+  - templates/*
+
+# pnpm 11+ chặn script cài đặt mặc định; chỉ cho phép các gói cần build native.
+allowBuilds:
+  '@nestjs/core': true
+  '@prisma/engines': true
+  prisma: true
+  esbuild: true
+  sharp: true
+  msgpackr-extract: true
+
+minimumReleaseAgeExclude:
+  - '@aws-sdk/client-s3@3.1182.0'
+  - '@aws-sdk/credential-provider-http@3.972.89'
+  - '@aws-sdk/credential-provider-ini@3.973.33'
+  - '@aws-sdk/credential-provider-node@3.972.100'
+  - '@aws-sdk/s3-request-presigner@3.1182.0'
+  - jose@6.2.19

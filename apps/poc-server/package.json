@@ -1,0 +1,20 @@
+{
+  "name": "@wp/poc-server",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "TẠM THỜI, chỉ để test PoC 1 website trên máy dev: API tối giản không cần Postgres/Redis/MinIO/IAM/worker. Không dùng cho môi trường thật.",
+  "scripts": {
+    "dev": "tsx src/server.ts",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@wp/asset-detector": "workspace:*",
+    "@wp/contracts": "workspace:*",
+    "@wp/manifest": "workspace:*",
+    "@wp/standard-template-adapter": "workspace:*"
+  },
+  "devDependencies": {
+    "tsx": "4.20.6"
+  }
+}

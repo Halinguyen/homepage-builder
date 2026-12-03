@@ -1,0 +1,323 @@
+@import "tailwindcss";
+@import "../styles/cms-content.css";
+
+/* =============================================================================
+   GLOBAL STYLES — Mê Ta Tam Quốc
+   -----------------------------------------------------------------------------
+   HỆ ĐƠN VỊ THIẾT KẾ (quan trọng nhất của template):
+
+   Bản gốc viết mọi kích thước bằng `vw` quy đổi từ file thiết kế:
+     - Desktop: thiết kế rộng 1920px  ->  1px thiết kế = 100vw / 1920
+     - Mobile : thiết kế rộng  768px  ->  1px thiết kế = 100vw / 768
+       (áp dụng khi màn hình <= 1024px)
+
+   Ở đây 1 đơn vị spacing của Tailwind = đúng 1px thiết kế, nên class đọc thẳng
+   ra số đo trong file thiết kế:
+     w-259        -> rộng 259px trên bản thiết kế desktop
+     mb:w-264     -> rộng 264px trên bản thiết kế mobile
+     fs-48        -> cỡ chữ 48px thiết kế
+     --spacing(8) -> dùng trong giá trị tuỳ biến, ví dụ rounded-[--spacing(8)]
+   Toàn trang tự co giãn theo chiều rộng màn hình, giống hệt bản gốc.
+
+   Giá trị bản gốc không quy tròn được về px thiết kế (vd `58vw`, `.35vw`) hoặc
+   giá trị desktop không bị ghi đè ở mobile thì giữ nguyên dạng vw: w-[58vw].
+   Giá trị cố định không co giãn thì ghi rõ đơn vị: border-[1px], w-[939px].
+   ============================================================================= */
+
+/* ------------------------------- Token (@theme) ------------------------------ */
+@theme {
+  /* 1 đơn vị = 1px trên thiết kế desktop 1920 (mobile ghi đè ở @layer base). */
+  --spacing: calc(100vw / 1920);
+
+  /* Font chữ. Roboto và League Gothic nạp bằng next/font trong src/app/layout.tsx. */
+  /* Gọi thẳng tên font (không qua biến next/font) để không chèn font dự phòng "… Fallback" (Arial chỉnh cỡ):
+     ký tự lạ trong tên nhân vật phải rơi về sans-serif của hệ thống như bản gốc, không thì lệch độ rộng cột BXH. */
+  --font-sans: "Roboto", sans-serif;
+  --font-league: "League Gothic", sans-serif;
+  --font-obelix: "DFVN_Obelix", sans-serif;
+  --font-lac-long-quan: "UVNLacLongQuan", sans-serif;
+  --font-crozzoe: "TP_Crozzoe", sans-serif;
+
+  /* Màu dùng lặp lại nhiều nơi (màu dùng một lần ghi trực tiếp tại component). */
+  --color-page: #f2f6fc;
+  --color-page-mobile: #211f1f;
+  --color-body: #000;
+  --color-ink: #401e11;
+  --color-news-panel: #fff0df;
+  --color-tab-ink: #1e3748;
+  --color-gold: #ffe79f;
+  --color-crimson: #b52b15;
+  --color-link-hover: #ffa200;
+  --color-muted: #494949;
+  --color-scroll-track: #fff;
+  --color-scroll-thumb: #979797;
+
+  /* Hiệu ứng (keyframes khai báo cuối file). Tên giữ theo bản gốc. */
+  --animate-logo-pulse: logo-pulse 0.5s infinite alternate;
+  --animate-logo-pulse-hover: logo-pulse 1s infinite alternate;
+  --animate-logo-glow: logo-glow 1.5s infinite alternate;
+  --animate-logo-text-glow: logo-text-glow 2.2s infinite alternate
+    cubic-bezier(0.36, 0.07, 0.19, 0.97);
+  --animate-logo-text-skew: logo-text-skew 2.2s infinite alternate
+    cubic-bezier(0.36, 0.07, 0.19, 0.97);
+  --animate-slogan: logo-text-skew 2.2s infinite alternate
+      cubic-bezier(0.36, 0.07, 0.19, 0.97),
+    logo-text-glow 2s infinite alternate;
+  --animate-close-button: logo-shake 2s infinite alternate
+      cubic-bezier(0.36, 0.07, 0.19, 0.97),
+    logo-glow 1.5s infinite alternate;
+  --animate-fade-scale: fade-scale 0.5s cubic-bezier(0.36, 1.2, 0.4, 1) both;
+  --animate-fade-in: fade-in 0.2s;
+  --animate-rotate-360: rotate-360 2s linear infinite;
+  --animate-arrow-fly-in: arrow-fly-in 1.2s cubic-bezier(0.36, 1.2, 0.4, 1) both
+    infinite;
+  --animate-shine: shine-move 2s linear infinite;
+  --animate-shine-reverse: shine-move-reverse 2s linear infinite;
+  --animate-shine-short: shine-move-short 1s alternate-reverse infinite;
+}
+
+/* ------------------------------ Variant (@custom-variant) ------------------------------ */
+/* Breakpoint của bản gốc: một mốc duy nhất 1024px. */
+@custom-variant mb (@media (max-width: 1024px)); /* mobile + tablet */
+@custom-variant pc (@media (min-width: 1025px)); /* desktop */
+@custom-variant modal-phone (@media (max-width: 576px)); /* điện thoại nhỏ: chỉ popup video-modal thu nhỏ thêm */
+
+/* Bản gốc dùng :hover thường (chạm trên điện thoại cũng kích hoạt hover, giữ nguyên tới khi chạm chỗ khác).
+   Tailwind 4 mặc định chỉ áp `hover:` khi thiết bị có chuột (@media (hover: hover)) nên ghi đè lại. */
+@custom-variant hover (&:hover);
+
+/* ------------------------------- Utility (@utility) ------------------------------- */
+/* fs-{n}: cỡ chữ n px thiết kế (co giãn theo màn hình). */
+@utility fs-* {
+  font-size: --spacing(--value(number));
+}
+
+/* lh-{n}: chiều cao dòng n px thiết kế. */
+@utility lh-* {
+  line-height: --spacing(--value(number));
+}
+
+/* Chữ tô gradient (tiêu đề section, tiêu đề trang tin): nền cắt theo hình chữ. */
+@utility text-gradient {
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Thanh cuộn trắng–xám của trang tin (danh sách tin, nội dung bài). */
+@utility scrollbar-news {
+  &::-webkit-scrollbar {
+    width: --spacing(8);
+    background: var(--color-scroll-track);
+    border-radius: --spacing(5);
+  }
+  &::-webkit-scrollbar-thumb {
+    background: var(--color-scroll-thumb);
+    border-radius: --spacing(5);
+  }
+}
+
+/* ------------------------------- Font (@font-face) ------------------------------- */
+@font-face {
+  font-family: "DFVN_Obelix";
+  src: url("/assets/fonts/dfvn-obelix-pro.otf");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "UVNLacLongQuan";
+  src: url("/assets/fonts/uvn-lac-long-quan.ttf");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "TP_Crozzoe";
+  src: url("/assets/fonts/tp-crozzoe.ttf");
+  font-display: swap;
+}
+
+/* ------------------------------- Base (@layer base) ------------------------------- */
+@layer base {
+  /* Mobile: chuyển hệ đơn vị sang thiết kế 768px. */
+  @media (max-width: 1024px) {
+    :root {
+      --spacing: calc(100vw / 768);
+    }
+  }
+
+  html,
+  body {
+    width: 100%;
+    overflow-x: hidden;
+    scroll-behavior: smooth;
+    background: var(--color-page);
+    font-family: var(--font-sans);
+    /* Bản gốc không đặt line-height (Tailwind mặc định 1.5 sẽ làm lệch layout). */
+    line-height: normal;
+    color: var(--color-body);
+  }
+
+  @media (max-width: 1024px) {
+    html,
+    body {
+      background: var(--color-page-mobile);
+    }
+  }
+
+  /* Ẩn thanh cuộn của trang; vùng cuộn riêng tự khai báo thanh cuộn. */
+  html::-webkit-scrollbar,
+  body::-webkit-scrollbar {
+    width: 0;
+  }
+
+  /* Bản gốc không reset màu link: link không đặt màu sẽ có màu mặc định của trình duyệt. */
+  a {
+    color: revert;
+    text-decoration: none;
+  }
+}
+
+/* ------------------------------- Keyframes (@keyframes) ------------------------------- */
+
+@keyframes rotate-360 {
+  from {
+    transform: rotate(0);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Mũi tên trang trí bay vào ở section Đặc Sắc. */
+@keyframes arrow-fly-in {
+  0% {
+    opacity: 0;
+    transform: translate(300px) translateZ(-400px) scale(0.15) rotate(30deg);
+    filter: blur(6px) brightness(0.7) drop-shadow(0 0 0 rgba(0, 0, 0, 0));
+  }
+  40% {
+    opacity: 0.7;
+    transform: translate(-40px) translateZ(100px) scale(1.15) rotate(-10deg);
+    filter: blur(2px) brightness(1.1)
+      drop-shadow(0 8px 24px rgba(0, 0, 0, 0.3333333333));
+  }
+  60% {
+    opacity: 1;
+    transform: translate(10px) translateZ(0) scale(0.97) rotate(5deg);
+    filter: blur(0.5px) brightness(1.05) drop-shadow(0 2px 8px rgba(0, 0, 0, 0.2));
+  }
+  to {
+    opacity: 1;
+    transform: translate(0) translateZ(0) scale(1) rotate(0);
+    filter: none;
+  }
+}
+
+@keyframes logo-shake {
+  0%,
+  to {
+    transform: rotate(-4deg);
+  }
+  50% {
+    transform: rotate(4deg);
+  }
+}
+
+@keyframes logo-glow {
+  0% {
+    filter: drop-shadow(0 0 8px #fff) brightness(1);
+  }
+  to {
+    filter: drop-shadow(0 0 24px #f8c702) brightness(1.2);
+  }
+}
+
+@keyframes logo-text-glow {
+  0% {
+    filter: drop-shadow(0 0 8px #fff);
+  }
+  to {
+    filter: drop-shadow(0 0 24px #ffe066);
+  }
+}
+
+@keyframes logo-text-skew {
+  0% {
+    transform: skew(0) skewY(0) scale(1);
+  }
+  20% {
+    transform: skew(-6deg) skewY(2deg) scale(1.03);
+  }
+  40% {
+    transform: skew(5deg) skewY(-2deg) scale(1.01);
+  }
+  60% {
+    transform: skew(-4deg) skewY(3deg) scale(1.04);
+  }
+  80% {
+    transform: skew(3deg) skewY(-2deg) scale(1.02);
+  }
+  to {
+    transform: skew(0) skewY(0) scale(1);
+  }
+}
+
+@keyframes logo-pulse {
+  0% {
+    transform: scale(1);
+    filter: brightness(1);
+  }
+  to {
+    transform: scale(1.1);
+    filter: brightness(1.3);
+  }
+}
+
+@keyframes fade-in {
+  0% {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Nhân vật hiện ra khi đổi tướng. */
+@keyframes fade-scale {
+  0% {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Vệt sáng chạy ngang các nút tải game. */
+@keyframes shine-move {
+  0% {
+    left: -20%;
+  }
+  to {
+    left: 120%;
+  }
+}
+
+@keyframes shine-move-reverse {
+  0% {
+    left: 120%;
+  }
+  to {
+    left: -20%;
+  }
+}
+
+@keyframes shine-move-short {
+  0% {
+    left: 7%;
+  }
+  to {
+    left: 69%;
+  }
+}

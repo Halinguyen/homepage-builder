@@ -1,0 +1,35 @@
+/* =============================================================================
+   CMS CONTENT — style cho HTML bài viết do CMS (CKEditor 5) sinh ra.
+   Áp dụng cho phần tử có class `cms-content`
+   (xem src/components/sections/news/NewsDetailSection.tsx).
+
+   Bản gốc không reset CSS nên tiêu đề, danh sách, link, bảng trong bài hiển thị
+   theo mặc định trình duyệt. Tailwind preflight đã xoá các mặc định đó, file này
+   khôi phục lại cho riêng vùng nội dung bài viết.
+   (Site này không dùng bộ "CKEditor content styles" như một số site khác.)
+   ============================================================================= */
+
+@layer base {
+  .cms-content :is(h1, h2, h3, h4, h5, h6) {
+    font-size: revert;
+    font-weight: revert;
+  }
+  .cms-content :is(ul, ol) {
+    list-style: revert;
+  }
+  .cms-content a {
+    color: revert;
+  }
+  .cms-content :is(b, strong) {
+    font-weight: bold;
+  }
+  .cms-content table {
+    border-collapse: revert;
+    border-color: revert;
+    text-indent: revert;
+  }
+  .cms-content :is(img, video, iframe) {
+    display: revert;
+    vertical-align: revert;
+  }
+}

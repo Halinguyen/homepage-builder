@@ -1,0 +1,29 @@
+node_modules
+dist
+.next
+.turbo
+coverage
+*.tsbuildinfo
+.env
+.env.local
+.env.test
+apps/api/src/generated
+apps/worker/src/generated
+.DS_Store
+packages/db/src/generated
+
+# Dữ liệu của server PoC tạm (apps/poc-server)
+.poc-data/
+.env.unused.bak
+
+# Bổ sung trước commit đầu
+out/
+packages/asset-detector/out
+*.log
+.env.*.local
+.claude/settings.local.json
+.vercel
+next-env.d.ts
+
+# video lớn không đưa vào git
+*.mp4

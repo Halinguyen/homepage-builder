@@ -1,0 +1,44 @@
+# Hạ tầng dev: PostgreSQL, MinIO. Không có Redis: job và sự kiện đều ở Postgres (ADR 0005).
+# API/worker/web chạy trên máy bằng `pnpm dev`
+# (hoặc profile `app` để chạy bằng image). Preview container do worker tạo động, không khai báo ở đây.
+name: wp
+
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-wp}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-wp_dev_only}
+      POSTGRES_DB: ${POSTGRES_DB:-wp}
+    ports: ["127.0.0.1:${POSTGRES_PORT:-55460}:5432"]
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-wp} -d ${POSTGRES_DB:-wp}"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  minio:
+    # Docker Hub không còn phát hành minio/minio; dùng quay.io. Dev only: production ghim tag cụ thể.
+    image: quay.io/minio/minio:latest
+    command: ["server", "/data", "--console-address", ":9001"]
+    environment:
+      MINIO_ROOT_USER: ${OBJECT_STORAGE_ACCESS_KEY:-wpminio}
+      MINIO_ROOT_PASSWORD: ${OBJECT_STORAGE_SECRET_KEY:-wpminio_dev_only}
+    ports:
+      - "127.0.0.1:${MINIO_PORT:-9010}:9000"
+      - "127.0.0.1:${MINIO_CONSOLE_PORT:-9011}:9001"
+    volumes: [miniodata:/data]
+
+  # Tạo bucket một lần rồi thoát.
+  minio-init:
+    image: quay.io/minio/mc:latest
+    depends_on: [minio]
+    environment:
+      MC_HOST_local: http://${OBJECT_STORAGE_ACCESS_KEY:-wpminio}:${OBJECT_STORAGE_SECRET_KEY:-wpminio_dev_only}@minio:9000
+    entrypoint: ["/bin/sh", "-c", "until mc mb --ignore-existing local/${OBJECT_STORAGE_BUCKET:-wp-assets}; do sleep 1; done"]
+    restart: "no"
+
+volumes:
+  pgdata:
+  miniodata:

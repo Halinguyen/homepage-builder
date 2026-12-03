@@ -1,0 +1,67 @@
+/* =============================================================================
+   CMS CONTENT — style cho HTML bài viết do CMS sinh ra.
+   Áp dụng cho phần tử có class `cms-content`
+   (xem src/components/sections/news/NewsDetailSection.tsx).
+
+   1. Khôi phục style mặc định của trình duyệt mà Tailwind preflight đã xoá
+      (bản gốc chỉ reset margin của tiêu đề/đoạn văn và bỏ dấu đầu dòng).
+   2. Style bảng và ảnh trong bài — chuyển từ `.article-content table/img` của bản gốc.
+   ============================================================================= */
+
+@layer base {
+  .cms-content :is(h1, h2, h3, h4, h5, h6) {
+    font-size: revert;
+    font-weight: revert;
+  }
+  .cms-content a {
+    color: revert;
+  }
+  .cms-content :is(b, strong) {
+    font-weight: bolder;
+  }
+  /* Preflight đặt margin 0 cho figure; trình duyệt mặc định là 1em 40px (bài viết có ảnh bọc trong figure.image). */
+  .cms-content figure {
+    margin: 1em 40px;
+  }
+  .cms-content :is(video, iframe) {
+    vertical-align: revert;
+    display: revert;
+  }
+
+  /* Bảng trong bài viết */
+  .cms-content table {
+    margin-top: calc(var(--spacing) * 20);
+    width: 100%;
+    border-collapse: collapse;
+    border-spacing: 0;
+    /* Viền giữ nguyên vw gốc (bản gốc không đổi ở mobile). */
+    border: 0.0520833333vw solid #cea564;
+    font-family: var(--font-sans);
+  }
+  .cms-content table thead {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+  }
+  .cms-content table :is(td, th) {
+    padding: calc(var(--spacing) * 8);
+    text-align: center;
+    border: 0.0520833333vw solid #cea564;
+    color: #393563;
+    font-size: calc(var(--spacing) * 20);
+  }
+  .cms-content table thead th {
+    text-transform: uppercase;
+    padding: calc(var(--spacing) * 10);
+    color: #fff;
+    background: #393563;
+  }
+
+  /* Ảnh trong bài viết: co theo khung, canh giữa */
+  .cms-content img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+    margin: calc(var(--spacing) * 20) auto;
+  }
+}
